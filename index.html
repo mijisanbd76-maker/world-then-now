@@ -1,0 +1,660 @@
+<!DOCTYPE html>
+<html lang="bn"><head><meta charset="UTF-8">
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#0b3d91"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-180.png"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Then & Now">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<title>World Then & Now — 195 Countries Edition</title>
+<link href="https://fonts.googleapis.com/css2?family=Lilita+One&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%;background:#000;overflow:hidden;font-family:'Lilita One',Impact,'Arial Black',sans-serif;color:#fff}
+#wrap{position:fixed;left:50%;top:50%;width:min(100vw,177.78vh);aspect-ratio:16/9;transform:translate(-50%,-50%);overflow:hidden;background:#2a8fb5;container-type:inline-size}
+@media(orientation:portrait){#wrap{width:100vh;height:100vw;aspect-ratio:auto;transform:translate(-50%,-50%) rotate(90deg)}}
+#sea{position:absolute;inset:0;background:linear-gradient(#58c4c4,#2e94b8 45%,#0f5f94);}
+.wave{will-change:transform;position:absolute;border-radius:50%;background:#ffffff1c;animation:wv 14s ease-in-out infinite alternate}
+@keyframes wv{to{transform:translateX(8cqw)}}
+#map{position:absolute;inset:0;width:100%;height:100%;}
+#vig{position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse at 50% 50%,transparent 55%,#00203a66 100%),linear-gradient(#ffe9a010,#0050a012)}
+.cloud{position:absolute;width:15cqw;height:6cqw;background:#e9f3f7;border-radius:6cqw;box-shadow:inset 0 -.7cqw #b8d0dc,.5cqw .6cqw 0 #0a3a5a55;opacity:.92;animation:dr linear infinite;will-change:translate;pointer-events:none}
+.cloud:before,.cloud:after{content:"";position:absolute;background:inherit;border-radius:50%;box-shadow:inherit}
+.cloud:before{width:7cqw;height:7cqw;left:2cqw;top:-3.5cqw}.cloud:after{width:5.5cqw;height:5.5cqw;right:2cqw;top:-2.5cqw}
+@keyframes dr{from{translate:-20cqw 0}to{translate:110cqw 0}}
+#rain{position:absolute;inset:0;pointer-events:none;opacity:0;transition:opacity .8s;background:repeating-linear-gradient(105deg,transparent 0 3cqw,#ffffff30 3cqw 3.06cqw);animation:rn .5s linear infinite;animation-play-state:paused}
+@keyframes rn{to{background-position:-3cqw 6cqw}}
+.hud{position:absolute;pointer-events:none;opacity:0;transition:opacity .5s}
+#flagTag{top:1.6cqw;right:2cqw;text-align:center;width:15cqw}
+#flagTag img{display:block;width:100%;height:9cqw;object-fit:cover;box-shadow:0 .4cqw 1cqw #0008;border:.2cqw solid #fff}
+#flagTag b{display:block;font-weight:400;font-size:2.1cqw;line-height:1.05;margin-top:.3cqw;-webkit-text-stroke:.3cqw #0a2030;paint-order:stroke fill;text-shadow:0 .3cqw .6cqw #000a}
+#yr{right:2.4cqw;bottom:1.4cqw;text-align:right}
+#yr i{font-style:normal;display:inline-block;background:#e11b2d;border-radius:.7cqw;padding:.1cqw 1.4cqw;font-size:2.6cqw;margin-bottom:-.5cqw;box-shadow:0 .3cqw 0 #6a0b14}
+#yr b{display:block;font-weight:400;font-size:7.6cqw;line-height:1;color:#ff9f1c;-webkit-text-stroke:.5cqw #fff;paint-order:stroke fill;text-shadow:0 .5cqw 0 #c25b00,0 1cqw 1.4cqw #0007}
+#like{position:absolute;left:1.5cqw;bottom:1cqw;font-size:2cqw;-webkit-text-stroke:.25cqw #123;paint-order:stroke fill;opacity:.95}
+#intro{position:absolute;inset:0;display:grid;place-items:center;text-align:center;pointer-events:none;opacity:0;transition:opacity .6s}
+#intro div{font-size:7.5cqw;line-height:1.15;color:#fff;-webkit-text-stroke:.7cqw #d4147a;paint-order:stroke fill;text-shadow:0 .7cqw 0 #8a0a50,0 1.4cqw 2cqw #0008}
+#intro div span{display:block;color:#ffb13b;-webkit-text-stroke:.7cqw #fff;-webkit-text-stroke-color:#fff}
+#ballBox{position:absolute;left:50%;top:50%;width:0;height:0;pointer-events:none;opacity:0;transition:opacity .4s}
+#ballIn{position:absolute;left:-5.2cqw;top:-7cqw;width:10.4cqw;text-align:center;transform:scale(0);transition:transform .55s cubic-bezier(.3,1.7,.5,1)}
+#ballBox.on #ballIn{transform:scale(1)}
+#ball{position:relative;width:10.4cqw;height:10.4cqw;border-radius:50%;background:#fff center/cover;border:.45cqw solid #0d1f2b;box-shadow:inset -1.8cqw -2cqw 3cqw #00000070,inset 1.2cqw 1.2cqw 2.2cqw #ffffff90,0 1.8cqw 2.2cqw #0009;overflow:hidden;animation:fl 2.4s ease-in-out infinite alternate}
+@keyframes fl{from{transform:translateY(0) rotate(-4deg)}to{transform:translateY(-1cqw) rotate(4deg)}}
+#ball:after{content:"";position:absolute;left:14%;top:8%;width:38%;height:24%;border-radius:50%;background:radial-gradient(#fff9,transparent 70%);transform:rotate(-25deg)}
+.eyes{position:absolute;top:28%;left:16%;right:16%;display:flex;justify-content:space-between;z-index:2}
+.eye{position:relative;width:35%;aspect-ratio:1/1.15;border-radius:50%;background:#fff;border:.25cqw solid #12232e;overflow:hidden;box-shadow:inset 0 -.6cqw #8fb4cc}
+.eye u{position:absolute;left:30%;top:28%;width:42%;height:48%;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff 0 12%,#1a2a35 14%);animation:lk 5s infinite}
+.eye s{display:none}
+.eye:last-child s{display:none}
+.angry .eye s{animation:none;transform:scaleY(.28) rotate(0);clip-path:polygon(0 0,100% 0,100% 100%,0 55%)}
+.angry .eye:last-child s{clip-path:polygon(0 0,100% 0,100% 55%,0 100%)}
+.angry .eye{background:#fff;box-shadow:inset 0 0 .8cqw #e11}
+@keyframes bl{0%,90%,100%{transform:scaleY(0)}94%{transform:scaleY(1)}}
+@keyframes lk{0%,35%{transform:translateX(0)}40%,70%{transform:translateX(30%)}75%,100%{transform:translateX(-25%)}}
+.mouth{position:absolute;left:40%;right:40%;top:68%;height:0;border-bottom:.32cqw solid #14232e;border-radius:0 0 50% 50%;z-index:2;animation:none}
+@keyframes sm{0%,60%{height:3%;left:40%;right:40%}70%,90%{height:17%;left:32%;right:32%;background:#7a1020;border-radius:0 0 60% 60%}100%{height:3%}}
+.angry .mouth{animation:none;height:0;border-bottom:0;border-top:.32cqw solid #14232e;border-radius:50% 50% 0 0;top:72%}
+#cname{margin-top:1.4cqw;font-size:3.6cqw;color:#fff36b;letter-spacing:.2cqw;-webkit-text-stroke:.4cqw #0a2a4a;paint-order:stroke fill;text-shadow:0 0 1.2cqw #ffe600,0 0 2.6cqw #ff9d00,0 .4cqw 0 #8a4a00;white-space:nowrap;position:relative;left:-.0cqw}
+/* HOME */
+#home{position:absolute;inset:0;z-index:20;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1.4cqw;background:radial-gradient(ellipse at 50% 30%,#ffffff30,transparent 60%),linear-gradient(#1fb7c4,#1b7fbf 55%,#0a3f7a);transition:opacity .6s}
+#home h1{margin:0;font-weight:400;font-size:8.2cqw;line-height:1;text-align:center;color:#fff;-webkit-text-stroke:.8cqw #d4147a;paint-order:stroke fill;text-shadow:0 .8cqw 0 #8a0a50,0 1.6cqw 2.4cqw #0008;animation:bob 2.6s ease-in-out infinite alternate}
+#home h1 small{display:block;font-size:3.6cqw;color:#ffd24a;-webkit-text-stroke:.45cqw #5a2d00;letter-spacing:.3cqw}
+@keyframes bob{to{transform:translateY(-.8cqw) scale(1.02)}}
+.btn{font-family:inherit;cursor:pointer;border:.4cqw solid #fff;color:#fff;font-size:3cqw;padding:.9cqw 5cqw;border-radius:5cqw;min-width:32cqw;background:linear-gradient(#ffb02e,#ff6a00);box-shadow:0 .9cqw 0 #a63d00,0 1.4cqw 2cqw #0006;-webkit-text-stroke:.2cqw #6a2a00;paint-order:stroke fill}
+.btn:active{transform:translateY(.6cqw);box-shadow:0 .3cqw 0 #a63d00}
+.btn.sm{font-size:2.1cqw;padding:.6cqw 3cqw;min-width:24cqw;background:linear-gradient(#35d6e8,#0a86c7);box-shadow:0 .6cqw 0 #064a7a,0 1cqw 1.6cqw #0006;-webkit-text-stroke:.15cqw #04304f}
+.row{display:flex;gap:1.6cqw}
+#mname{font-size:1.6cqw;color:#e8fbff;text-shadow:0 .2cqw .4cqw #000a;max-width:60cqw;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#cd{position:fixed;top:max(10px,env(safe-area-inset-top));left:10px;z-index:99;display:none;background:#000b;border:2px solid #ffc34d;border-radius:14px;padding:6px 14px;font-size:18px;color:#ffc34d}
+.cn{font-family:inherit;border:.3cqw solid #fff;color:#fff;background:#0a5f9a;border-radius:3cqw;font-size:1.9cqw;padding:.3cqw 1.8cqw;cursor:pointer}.cn.on{background:linear-gradient(#ffb02e,#ff6a00)}
+#cnBox{display:flex;gap:1cqw}#selInfo{font-size:1.6cqw;color:#fff8c0;text-shadow:0 .2cqw .4cqw #000a}
+#picker{position:absolute;inset:0;z-index:30;display:none;flex-direction:column;gap:1cqw;padding:1.6cqw 3cqw;background:#06263eee}
+#picker .top{display:flex;gap:1cqw;align-items:center}#q{flex:1;font-size:2cqw;padding:.6cqw 1.4cqw;border-radius:2cqw;border:0;font-family:inherit}
+#grid{flex:1;overflow:auto;display:flex;flex-wrap:wrap;gap:.8cqw;align-content:flex-start}
+.chip{font-family:inherit;display:flex;align-items:center;gap:.7cqw;font-size:1.7cqw;color:#fff;background:#12527f;border:.25cqw solid #ffffff55;border-radius:2cqw;padding:.4cqw 1.3cqw .4cqw .6cqw;cursor:pointer}.chip img{width:2.6cqw;height:1.8cqw;object-fit:cover;border-radius:.2cqw}.chip.on{background:#18a34a;border-color:#fff}
+#pc{font-size:1.8cqw;color:#ffd24a}
+
+#cloudLayer{position:absolute;inset:0;pointer-events:none;transition:opacity .55s}
+#historyPanel{position:absolute;left:2cqw;top:2cqw;width:35cqw;max-height:68%;overflow:auto;z-index:8;
+ background:linear-gradient(145deg,#071c32ed,#123c58e8);border:.22cqw solid #ffffff70;border-radius:1.3cqw;
+ padding:1.1cqw 1.3cqw;box-shadow:0 .7cqw 2cqw #0008;opacity:0;transform:translateX(-1cqw);
+ transition:opacity .35s,transform .35s;pointer-events:none;font-family:Arial,sans-serif}
+#historyPanel.show{opacity:1;transform:translateX(0);pointer-events:none}
+#historyPanel h2{font-size:2.15cqw;margin:0 0 .5cqw;color:#ffd66b}
+#historyPanel .hsub{font-size:1.1cqw;color:#fff;margin-bottom:.7cqw}
+#historyPanel .hevent{border-left:.22cqw solid #ffbd43;padding:.25cqw 0 .45cqw .8cqw;margin:.45cqw 0}
+#historyPanel .hevent b{font-size:1.15cqw;color:#fff;display:block}
+#historyPanel .hevent p{font-size:1.05cqw;line-height:1.35;margin:.2cqw 0;color:#fff}
+#historyPanel .word{color:#fff;transition:color .08s,text-shadow .08s}
+#historyPanel .word.active{color:#ffe45c;text-shadow:0 0 .4em #ffb000,0 0 .8em #ff8c00}
+/* Bottom news ticker: confined to the lower black band and scrolling right-to-left. */
+#subtitles{position:absolute;left:2cqw;bottom:.8cqw;z-index:20;width:76cqw;height:6.1cqw;overflow:hidden;
+ box-sizing:border-box;padding:.65cqw 1cqw;border:.12cqw solid #ffffff70;border-radius:.45cqw;
+ background:linear-gradient(180deg,#05090ef5,#000e);box-shadow:0 0 .55cqw #000b;
+ text-align:left;display:flex;align-items:center;opacity:0;transition:opacity .25s;pointer-events:none}
+#subtitles.show{opacity:1}
+#subtitles .tickerTrack{display:inline-flex;align-items:center;white-space:nowrap;gap:.42em;
+ min-width:max-content;font:800 1.55cqw/1.25 Arial,sans-serif;color:#fff;
+ text-shadow:0 1px 2px #000;will-change:transform;position:relative;transform:translateX(100cqw)}
+#subtitles .word{display:inline-block;color:#fff;transition:opacity .18s}
+#subtitles .word.fut{opacity:0}
+@keyframes tickerScroll{from{transform:translateX(100%)}to{transform:translateX(-100%)}}
+@media(orientation:portrait){#subtitles{left:1.5cqw;bottom:.6cqw;width:76cqw;height:7cqw;padding:.6cqw .8cqw}
+#subtitles .tickerTrack{font-size:1.9cqw}}
+.history-sources{margin:12px 0 4px;padding-top:9px;border-top:1px solid rgba(255,255,255,.18);font-size:12px;color:#ffe08a}.history-sources ul{margin:6px 0 0;padding-left:18px}.history-sources li{margin:4px 0}.history-sources a{color:#b9e5ff;text-decoration:underline}
+#ballBox{display:none!important}
+.eyeG{opacity:0;transform-box:fill-box;transform-origin:center}
+.eyeG.on{animation:eyePop .6s cubic-bezier(.3,1.7,.5,1) forwards}
+@keyframes eyePop{from{transform:scale(0);opacity:1}to{transform:scale(1);opacity:1}}
+.eyeBlink{transform-box:fill-box;transform-origin:center;animation:eyeBlink 4.2s infinite}
+@keyframes eyeBlink{0%,91%,100%{transform:scaleY(1)}94.5%{transform:scaleY(.07)}}
+.eyeLook{animation:eyeLook 5s ease-in-out infinite}
+@keyframes eyeLook{0%,22%{transform:translate(0,0)}32%,52%{transform:translate(var(--dx),var(--dy))}62%,82%{transform:translate(calc(var(--dx)*-1),0)}100%{transform:translate(0,0)}}
+#ask{font-family:Arial,sans-serif;font-size:1.9cqw;width:62cqw;max-width:90%;padding:.6cqw 1.6cqw;border-radius:3cqw;border:.3cqw solid #fff;outline:0}
+#yearIn{font-family:Arial,sans-serif;font-size:1.9cqw;width:24cqw;padding:.6cqw 1.4cqw;border-radius:3cqw;border:.3cqw solid #fff;outline:0}
+#askInfo{font-family:Arial,sans-serif;font-size:1.3cqw;color:#fff8c0;text-shadow:0 .2cqw .4cqw #000a;margin-top:-.6cqw}
+#histPhotos{display:flex;flex-wrap:wrap;gap:1cqw;margin-bottom:.6cqw}#histPhotos.sm figure{width:7cqw}#histPhotos.sm img{width:7cqw;height:9cqw}#histPhotos:empty{display:none}
+#histPhotos figure{margin:0;text-align:center;width:9cqw}
+#histPhotos img{width:9cqw;height:11.5cqw;object-fit:cover;object-position:top;border-radius:.6cqw;border:.2cqw solid #ffd66b;background:#0004}
+#histPhotos figcaption{font-size:.95cqw;color:#ffd66b;line-height:1.2;margin-top:.2cqw}
+</style></head><body>
+<div id="cd">START IN 3</div>
+<div id="wrap">
+ <div id="sea"></div>
+ <svg id="map" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice"></svg>
+ <div id="vig"></div><div id="rain"></div><div id="cloudLayer">
+ <div class="cloud" style="top:10%;animation-duration:46s;animation-delay:-8s"></div>
+ <div class="cloud" style="top:46%;animation-duration:60s;animation-delay:-30s;transform:scale(.8)"></div>
+ <div class="cloud" style="top:74%;animation-duration:52s;animation-delay:-14s;transform:scale(1.1)"></div></div>
+ <div id="intro"><div>ALL <span id="introN" style="display:inline">30</span><br>COUNTRIES<span>THEN AND NOW</span></div></div>
+ <div id="ballBox"><div id="ballIn"><div id="ball"><div class="eyes"><div class="eye"><u></u><s></s></div><div class="eye"><u></u><s></s></div></div><div class="mouth"></div></div><div id="cname"></div></div></div>
+ <div class="hud" id="flagTag"><img id="fimg" alt=""><b id="fname"></b></div>
+ <div class="hud" id="yr"><i id="tn">THEN</i><b id="year">1259</b></div>
+ 
+  <div id="subtitles" aria-live="off"></div>
+  <section id="historyPanel" aria-live="polite"><h2 id="histTitle">COUNTRY HISTORY</h2><div class="hsub" id="histSub"></div><div id="histPhotos"></div><div id="histEvents"></div></section>
+
+ <div id="home">
+  <h1>WORLD<br>THEN &amp; NOW<small>AUTO MAP STORIES</small></h1>
+  <button class="btn" id="start">▶ START</button>
+  <div id="cnBox"></div><div id="selInfo"></div>
+  <div class="row" style="width:92cqw;justify-content:center"><input id="ask" type="text" maxlength="120" placeholder="Ask a question (optional) e.g. Which country has the highest GDP?"><input id="yearIn" type="number" inputmode="numeric" min="1" max="2026" placeholder="Year (optional) e.g. 1947"></div><div id="askInfo"></div>
+  <div class="row"><button class="btn sm" id="chooseBtn">🌍 CHOOSE COUNTRIES</button><button class="btn sm" id="musicBtn">🎵 BACKGROUND MUSIC</button><button class="btn sm" id="fsBtn">⛶ FULL SCREEN</button></div>
+  <div id="mname">Music: none selected</div>
+  <input type="file" id="musicFile" accept="audio/*" hidden>
+ </div>
+<div id="picker"><div class="top"><input id="q" placeholder="Search country..."><span id="pc"></span></div><div id="grid"></div><div class="top" style="justify-content:center"><button class="btn sm" id="pAll">SELECT ALL</button><button class="btn sm" id="pClear">CLEAR</button><button class="btn sm" id="pSave">SAVE</button><button class="btn sm" id="pBack">BACK</button></div></div>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/d3@7"></script>
+<script src="https://cdn.jsdelivr.net/npm/topojson-client@3"></script>
+<script>
+const $=id=>document.getElementById(id),W=1600,H=900;
+const mk=(s,v,d)=>'data:image/svg+xml,'+encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" width="300" height="200">${s.map((c,i)=>v?`<rect x="${i*300/s.length}" width="${300/s.length+1}" height="200" fill="${c}"/>`:`<rect y="${i*200/s.length}" width="300" height="${200/s.length+1}" fill="${c}"/>`).join('')}${d?`<circle cx="150" cy="100" r="40" fill="${d}"/>`:''}</svg>`);
+/* NOW: id|NAME|flagcode */
+const C=[{"id":4,"n":"AFGHANISTAN","c":"af"},{"id":8,"n":"ALBANIA","c":"al"},{"id":12,"n":"ALGERIA","c":"dz"},{"id":20,"n":"ANDORRA","c":"ad"},{"id":24,"n":"ANGOLA","c":"ao"},{"id":28,"n":"ANTIGUA AND BARBUDA","c":"ag"},{"id":32,"n":"ARGENTINA","c":"ar"},{"id":51,"n":"ARMENIA","c":"am"},{"id":36,"n":"AUSTRALIA","c":"au"},{"id":40,"n":"AUSTRIA","c":"at"},{"id":31,"n":"AZERBAIJAN","c":"az"},{"id":44,"n":"BAHAMAS","c":"bs"},{"id":48,"n":"BAHRAIN","c":"bh"},{"id":50,"n":"BANGLADESH","c":"bd"},{"id":52,"n":"BARBADOS","c":"bb"},{"id":112,"n":"BELARUS","c":"by"},{"id":56,"n":"BELGIUM","c":"be"},{"id":84,"n":"BELIZE","c":"bz"},{"id":204,"n":"BENIN","c":"bj"},{"id":64,"n":"BHUTAN","c":"bt"},{"id":68,"n":"BOLIVIA","c":"bo"},{"id":70,"n":"BOSNIA AND HERZEGOVINA","c":"ba"},{"id":72,"n":"BOTSWANA","c":"bw"},{"id":76,"n":"BRAZIL","c":"br"},{"id":96,"n":"BRUNEI","c":"bn"},{"id":100,"n":"BULGARIA","c":"bg"},{"id":854,"n":"BURKINA FASO","c":"bf"},{"id":108,"n":"BURUNDI","c":"bi"},{"id":132,"n":"CABO VERDE","c":"cv"},{"id":116,"n":"CAMBODIA","c":"kh"},{"id":120,"n":"CAMEROON","c":"cm"},{"id":124,"n":"CANADA","c":"ca"},{"id":140,"n":"CENTRAL AFRICAN REPUBLIC","c":"cf"},{"id":148,"n":"CHAD","c":"td"},{"id":152,"n":"CHILE","c":"cl"},{"id":156,"n":"CHINA","c":"cn"},{"id":170,"n":"COLOMBIA","c":"co"},{"id":174,"n":"COMOROS","c":"km"},{"id":178,"n":"REPUBLIC OF THE CONGO","c":"cg"},{"id":188,"n":"COSTA RICA","c":"cr"},{"id":384,"n":"CÔTE D’IVOIRE","c":"ci"},{"id":191,"n":"CROATIA","c":"hr"},{"id":192,"n":"CUBA","c":"cu"},{"id":196,"n":"CYPRUS","c":"cy"},{"id":203,"n":"CZECHIA","c":"cz"},{"id":408,"n":"NORTH KOREA","c":"kp"},{"id":180,"n":"DEMOCRATIC REPUBLIC OF THE CONGO","c":"cd"},{"id":208,"n":"DENMARK","c":"dk"},{"id":262,"n":"DJIBOUTI","c":"dj"},{"id":212,"n":"DOMINICA","c":"dm"},{"id":214,"n":"DOMINICAN REPUBLIC","c":"do"},{"id":218,"n":"ECUADOR","c":"ec"},{"id":818,"n":"EGYPT","c":"eg"},{"id":222,"n":"EL SALVADOR","c":"sv"},{"id":226,"n":"EQUATORIAL GUINEA","c":"gq"},{"id":232,"n":"ERITREA","c":"er"},{"id":233,"n":"ESTONIA","c":"ee"},{"id":748,"n":"ESWATINI","c":"sz"},{"id":231,"n":"ETHIOPIA","c":"et"},{"id":242,"n":"FIJI","c":"fj"},{"id":246,"n":"FINLAND","c":"fi"},{"id":250,"n":"FRANCE","c":"fr"},{"id":266,"n":"GABON","c":"ga"},{"id":270,"n":"GAMBIA","c":"gm"},{"id":268,"n":"GEORGIA","c":"ge"},{"id":276,"n":"GERMANY","c":"de"},{"id":288,"n":"GHANA","c":"gh"},{"id":300,"n":"GREECE","c":"gr"},{"id":308,"n":"GRENADA","c":"gd"},{"id":320,"n":"GUATEMALA","c":"gt"},{"id":324,"n":"GUINEA","c":"gn"},{"id":624,"n":"GUINEA-BISSAU","c":"gw"},{"id":328,"n":"GUYANA","c":"gy"},{"id":332,"n":"HAITI","c":"ht"},{"id":340,"n":"HONDURAS","c":"hn"},{"id":348,"n":"HUNGARY","c":"hu"},{"id":352,"n":"ICELAND","c":"is"},{"id":356,"n":"INDIA","c":"in"},{"id":360,"n":"INDONESIA","c":"id"},{"id":364,"n":"IRAN","c":"ir"},{"id":368,"n":"IRAQ","c":"iq"},{"id":372,"n":"IRELAND","c":"ie"},{"id":376,"n":"ISRAEL","c":"il"},{"id":380,"n":"ITALY","c":"it"},{"id":388,"n":"JAMAICA","c":"jm"},{"id":392,"n":"JAPAN","c":"jp"},{"id":400,"n":"JORDAN","c":"jo"},{"id":398,"n":"KAZAKHSTAN","c":"kz"},{"id":404,"n":"KENYA","c":"ke"},{"id":296,"n":"KIRIBATI","c":"ki"},{"id":414,"n":"KUWAIT","c":"kw"},{"id":417,"n":"KYRGYZSTAN","c":"kg"},{"id":418,"n":"LAOS","c":"la"},{"id":428,"n":"LATVIA","c":"lv"},{"id":422,"n":"LEBANON","c":"lb"},{"id":426,"n":"LESOTHO","c":"ls"},{"id":430,"n":"LIBERIA","c":"lr"},{"id":434,"n":"LIBYA","c":"ly"},{"id":438,"n":"LIECHTENSTEIN","c":"li"},{"id":440,"n":"LITHUANIA","c":"lt"},{"id":442,"n":"LUXEMBOURG","c":"lu"},{"id":450,"n":"MADAGASCAR","c":"mg"},{"id":454,"n":"MALAWI","c":"mw"},{"id":458,"n":"MALAYSIA","c":"my"},{"id":462,"n":"MALDIVES","c":"mv"},{"id":466,"n":"MALI","c":"ml"},{"id":470,"n":"MALTA","c":"mt"},{"id":584,"n":"MARSHALL ISLANDS","c":"mh"},{"id":478,"n":"MAURITANIA","c":"mr"},{"id":480,"n":"MAURITIUS","c":"mu"},{"id":484,"n":"MEXICO","c":"mx"},{"id":583,"n":"MICRONESIA","c":"fm"},{"id":498,"n":"MOLDOVA","c":"md"},{"id":492,"n":"MONACO","c":"mc"},{"id":496,"n":"MONGOLIA","c":"mn"},{"id":499,"n":"MONTENEGRO","c":"me"},{"id":504,"n":"MOROCCO","c":"ma"},{"id":508,"n":"MOZAMBIQUE","c":"mz"},{"id":104,"n":"MYANMAR","c":"mm"},{"id":516,"n":"NAMIBIA","c":"na"},{"id":520,"n":"NAURU","c":"nr"},{"id":524,"n":"NEPAL","c":"np"},{"id":528,"n":"NETHERLANDS","c":"nl"},{"id":554,"n":"NEW ZEALAND","c":"nz"},{"id":558,"n":"NICARAGUA","c":"ni"},{"id":562,"n":"NIGER","c":"ne"},{"id":566,"n":"NIGERIA","c":"ng"},{"id":807,"n":"NORTH MACEDONIA","c":"mk"},{"id":578,"n":"NORWAY","c":"no"},{"id":512,"n":"OMAN","c":"om"},{"id":586,"n":"PAKISTAN","c":"pk"},{"id":585,"n":"PALAU","c":"pw"},{"id":591,"n":"PANAMA","c":"pa"},{"id":598,"n":"PAPUA NEW GUINEA","c":"pg"},{"id":600,"n":"PARAGUAY","c":"py"},{"id":604,"n":"PERU","c":"pe"},{"id":608,"n":"PHILIPPINES","c":"ph"},{"id":616,"n":"POLAND","c":"pl"},{"id":620,"n":"PORTUGAL","c":"pt"},{"id":634,"n":"QATAR","c":"qa"},{"id":410,"n":"SOUTH KOREA","c":"kr"},{"id":642,"n":"ROMANIA","c":"ro"},{"id":643,"n":"RUSSIA","c":"ru"},{"id":646,"n":"RWANDA","c":"rw"},{"id":659,"n":"SAINT KITTS AND NEVIS","c":"kn"},{"id":662,"n":"SAINT LUCIA","c":"lc"},{"id":670,"n":"SAINT VINCENT AND THE GRENADINES","c":"vc"},{"id":882,"n":"SAMOA","c":"ws"},{"id":674,"n":"SAN MARINO","c":"sm"},{"id":678,"n":"SAO TOME AND PRINCIPE","c":"st"},{"id":682,"n":"SAUDI ARABIA","c":"sa"},{"id":686,"n":"SENEGAL","c":"sn"},{"id":688,"n":"SERBIA","c":"rs"},{"id":690,"n":"SEYCHELLES","c":"sc"},{"id":694,"n":"SIERRA LEONE","c":"sl"},{"id":702,"n":"SINGAPORE","c":"sg"},{"id":703,"n":"SLOVAKIA","c":"sk"},{"id":705,"n":"SLOVENIA","c":"si"},{"id":90,"n":"SOLOMON ISLANDS","c":"sb"},{"id":706,"n":"SOMALIA","c":"so"},{"id":710,"n":"SOUTH AFRICA","c":"za"},{"id":728,"n":"SOUTH SUDAN","c":"ss"},{"id":724,"n":"SPAIN","c":"es"},{"id":144,"n":"SRI LANKA","c":"lk"},{"id":729,"n":"SUDAN","c":"sd"},{"id":740,"n":"SURINAME","c":"sr"},{"id":752,"n":"SWEDEN","c":"se"},{"id":756,"n":"SWITZERLAND","c":"ch"},{"id":760,"n":"SYRIA","c":"sy"},{"id":762,"n":"TAJIKISTAN","c":"tj"},{"id":834,"n":"TANZANIA","c":"tz"},{"id":764,"n":"THAILAND","c":"th"},{"id":626,"n":"TIMOR-LESTE","c":"tl"},{"id":768,"n":"TOGO","c":"tg"},{"id":776,"n":"TONGA","c":"to"},{"id":780,"n":"TRINIDAD AND TOBAGO","c":"tt"},{"id":788,"n":"TUNISIA","c":"tn"},{"id":792,"n":"TÜRKIYE","c":"tr"},{"id":795,"n":"TURKMENISTAN","c":"tm"},{"id":798,"n":"TUVALU","c":"tv"},{"id":800,"n":"UGANDA","c":"ug"},{"id":804,"n":"UKRAINE","c":"ua"},{"id":784,"n":"UNITED ARAB EMIRATES","c":"ae"},{"id":826,"n":"UNITED KINGDOM","c":"gb"},{"id":840,"n":"UNITED STATES","c":"us"},{"id":858,"n":"URUGUAY","c":"uy"},{"id":860,"n":"UZBEKISTAN","c":"uz"},{"id":548,"n":"VANUATU","c":"vu"},{"id":862,"n":"VENEZUELA","c":"ve"},{"id":704,"n":"VIET NAM","c":"vn"},{"id":887,"n":"YEMEN","c":"ye"},{"id":894,"n":"ZAMBIA","c":"zm"},{"id":716,"n":"ZIMBABWE","c":"zw"},{"id":336,"n":"HOLY SEE","c":"va"},{"id":275,"n":"PALESTINE","c":"ps"}];
+/* THEN: nowId|NAME|YEAR|ids|colors|dot  (approximate, built from modern borders) */
+const T=`496|MONGOL EMPIRE|1259|496,156,398,860,762,795,364,31,51,268,417,4,586,368,643|#1c3fb8|#fff,356|BRITISH INDIA|1900|356,586,50|#c8102e,#fff,#1c3f94|#f2c230,586|DOMINION OF PAKISTAN|1947|586,50|#01411c,#fff|,50|EAST PAKISTAN|1955|50|#01411c,#fff|,484|EMPIRE OF MEXICO|1824|484,320,222,340,558,188,84|#006847,#fff,#ce1126|#8a5a2b,364|ACHAEMENID EMPIRE|500 BC|364,368,760,422,400,818,792,4,860,398,414,512,784|#9b1c1c|#f2b705,276|GERMAN EMPIRE|1871|276,616,208|#111,#fff,#d00|,792|OTTOMAN EMPIRE|1683|792,818,760,368,422,400,682,887,8,807,100,688,70,191,348,642,300|#c8102e|#fff,380|ROMAN EMPIRE|117 AD|380,250,724,620,56,528,756,40,300,792,818,434,788,12,504,826|#8a0f0f,#d4a017|,643|SOVIET UNION|1980|643,804,112,398,860,795,762,417,268,51,31,233,428,440,498|#cc0000|#ffd700,156|QING EMPIRE|1850|156,496,158|#f2c200|#1b4fa0,392|EMPIRE OF JAPAN|1942|392,410,408,158|#fff|#bc002d,410|KOREAN EMPIRE|1900|410,408|#fff|#cd2e3a,250|FRENCH EMPIRE|1812|250,56,528,756,380,276|#0055a4,#fff,#ef4135|,724|SPANISH EMPIRE|1580|724,620|#aa151b,#f1bf00,#aa151b|,40|AUSTRIA-HUNGARY|1900|40,348,203,703,191,705,70|#111,#ffd700|,203|CZECHOSLOVAKIA|1960|203,703|#fff,#d7141a|,688|YUGOSLAVIA|1980|688,191,705,70,807,499|#0c4076,#fff,#c6363c|,818|EGYPT & SUDAN|1900|818,729|#c8102e,#fff,#111|,368|BABYLONIAN EMPIRE|600 BC|368|#1d4ed8|#f2c230,300|BYZANTINE EMPIRE|1025|300,792,100,807,8|#6a0dad|#ffd700,100|FIRST BULGARIAN EMPIRE|927|100,807,642,688|#fff,#00966e,#d62612|,76|EMPIRE OF BRAZIL|1822|76,858|#009c3b|#ffdf00,32|VICEROYALTY OF RIO DE LA PLATA|1776|32,858,600,68|#fff,#e8c200|,604|INCA EMPIRE|1500|604,218,68,152|#f4a300,#c0392b|,231|ETHIOPIAN EMPIRE|1930|231,232|#078930,#fcdd09,#da121a|,360|MAJAPAHIT EMPIRE|1350|360,458,96|#d71a28,#fff|,860|TIMURID EMPIRE|1405|860,4,364,795,762,417|#0a7d4b|#fff,4|DURRANI EMPIRE|1760|4,586,795|#111,#c00,#060|,760|UMAYYAD CALIPHATE|750 AD|760,368,364,818,434,788,12,504,724,620,4,860,792,682,887,512,784,376,400|#fff|#222,752|SWEDISH EMPIRE|1658|752,246,233,428|#006aa7|#fecc00,578|DENMARK-NORWAY|1700|578,208,352|#c8102e|#fff,208|KALMAR UNION|1397|208,578,752,246,352|#c8102e,#fff|,616|POLISH-LITHUANIAN COMMONWEALTH|1619|616,440,112,804,428|#fff,#dc143c|,440|GRAND DUCHY OF LITHUANIA|1430|440,112,804|#8b0000|#fff`.split(/,(?=\d+\|[A-Z])/).map(s=>{const[a,n,y,ids,col,dot]=s.split('|');return{id:+a,n,y,ids:ids.split(',').map(Number),fl:mk(col.split(','),0,dot||0)}});
+const THEN={};T.forEach(t=>THEN[t.id]=t);
+/* ---------- AUDIO (clean, soft, synthesized) ---------- */
+let AC,MG,NB;
+function audioInit(){if(AC)return;AC=new (window.AudioContext||window.webkitAudioContext)();
+ const comp=AC.createDynamicsCompressor();comp.threshold.value=-16;comp.ratio.value=3;const lp=AC.createBiquadFilter();lp.type='lowpass';lp.frequency.value=9500;
+ MG=AC.createGain();MG.gain.value=.8;MG.connect(lp);lp.connect(comp);comp.connect(AC.destination);
+ NB=AC.createBuffer(1,AC.sampleRate*3,AC.sampleRate);const d=NB.getChannelData(0);let l=0;for(let i=0;i<d.length;i++){l=l*.6+(Math.random()*2-1)*.4;d[i]=l}}
+function sh(g,t,a,p,r){g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(p,t+a);g.gain.exponentialRampToValueAtTime(.0001,t+a+r)}
+function air(f0,f1,dur,peak,att,type='bandpass',q=.6){if(!AC)return;const t=AC.currentTime,s=AC.createBufferSource();s.buffer=NB;const f=AC.createBiquadFilter();f.type=type;f.Q.value=q;f.frequency.setValueAtTime(f0,t);f.frequency.exponentialRampToValueAtTime(f1,t+dur);const hp=AC.createBiquadFilter();hp.type='highpass';hp.frequency.value=350;const g=AC.createGain();sh(g,t,dur*att,peak,dur*(1-att));s.connect(f);f.connect(hp);hp.connect(g);g.connect(MG);s.start(t);s.stop(t+dur+.1)}
+function tone(f0,f1,dur,peak,type='sine',delay=0,att=.015){if(!AC)return;const t=AC.currentTime+delay,o=AC.createOscillator(),g=AC.createGain();o.type=type;o.frequency.setValueAtTime(f0,t);o.frequency.exponentialRampToValueAtTime(f1,t+dur);sh(g,t,att,peak,dur);o.connect(g);g.connect(MG);o.start(t);o.stop(t+dur+att+.05)}
+const SFX={
+ zoomIn(){air(500,6500,2.3,.34,.7);tone(260,1500,2.1,.07,'sine',0,.9);tone(390,2250,2.1,.04,'sine',.05,.9);setTimeout(()=>{tone(1800,1800,.25,.05,'sine');tone(2600,2600,.2,.03,'sine',.05)},2100)},
+ zoomOut(){air(6000,450,1.5,.3,.3);tone(1500,240,1.4,.065,'sine',0,.25);tone(2250,360,1.4,.035,'sine',.04,.25)},
+ swish(){air(1200,3800,.45,.16,.4)},
+ pop(){tone(820,330,.16,.28);tone(1640,660,.1,.1)},
+ ding(){tone(1047,1047,.8,.16,'sine');tone(1568,1568,.65,.09,'sine',.07);tone(2093,2093,.45,.05,'sine',.14)},
+ flagRise(){air(900,3200,.8,.13,.8);tone(440,880,.7,.06,'sine',0,.5)},
+ thenHit(){tone(196,147,.6,.16,'triangle');tone(392,294,.45,.07,'sine')},
+ nowChime(){tone(880,880,.5,.12,'sine');tone(1319,1319,.55,.1,'sine',.1)}
+};
+/* ---------- MAP ---------- */
+let proj,path,topo,gMap,cam={x:W/2,y:H/2,w:W},geoms,GM={};
+async function loadMap(){
+ topo=await fetch('https://cdn.jsdelivr.net/npm/world-atlas@2/countries-50m.json').then(r=>r.json());
+ geoms=topo.objects.countries.geometries;
+ proj=d3.geoMercator().center([12,28]).scale(W/6.9).translate([W/2,H/2]);path=d3.geoPath(proj);
+ const svg=d3.select('#map');svg.append('defs');gMap=svg.append('g');
+ gMap.append('g').selectAll('path').data(topojson.feature(topo,topo.objects.countries).features.filter(f=>+f.id!==10)).join('path').attr('d',path).attr('fill','#3df21a').attr('stroke','#083a10').attr('stroke-width',.9).attr('vector-effect','non-scaling-stroke').attr('stroke-linejoin','round');
+ gMap.append('g').attr('id','done');gMap.append('g').attr('id','shape');setCam(cam);
+}
+function setCam(c){cam=c;const k=W/c.w;gMap.attr('transform',`translate(${W/2-k*c.x},${H/2-k*c.y}) scale(${k})`);
+ const cloud=$('cloudLayer');if(cloud){const a=Math.max(0,Math.min(1,(c.w-W*.48)/(W*.48)));cloud.style.opacity=String(a);}}
+const ease=p=>p<.5?4*p*p*p:1-Math.pow(-2*p+2,3)/2;
+const tween=(ms,fn)=>new Promise(r=>{const s=performance.now();(function f(n){const p=Math.min(1,(n-s)/ms);fn(p);p<1?requestAnimationFrame(f):r()})(s)});
+const sleep=ms=>new Promise(r=>setTimeout(r,ms));
+function camTo(x,y,w,ms){const a=[cam.x,cam.y,cam.w],i=d3.interpolateZoom(a,[x,y,w]);return tween(ms,p=>{const v=i(ease(p));setCam({x:v[0],y:v[1],w:v[2]})})}
+const WORLD=[W/2,H/2,W];
+/* flag cache: prefetch as data URL so flag appears instantly */
+const FC={};
+function flagURL(c){return /^data:/.test(c)?c:`https://flagcdn.com/w320/${c}.png`}
+function getFlag(src){const u=flagURL(src);if(u.startsWith('data:'))return Promise.resolve(u);if(FC[u])return FC[u];
+ return FC[u]=Promise.race([fetch(u).then(r=>r.blob()).then(b=>new Promise(r=>{const f=new FileReader();f.onload=()=>r(f.result);f.readAsDataURL(b)})),sleep(2500).then(()=>u)]).catch(()=>u)}
+/* ---------- BUILD PLAYLIST ---------- */
+function loadSel(){try{return JSON.parse(localStorage.getItem('wt_sel')||'[]')}catch(e){return[]}}
+function saveSel(a){try{localStorage.setItem('wt_sel',JSON.stringify(a))}catch(e){}}
+let count=30,SEL=loadSel();
+const shuffle=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+function playlist(){
+ const pool=count>=100?C:C.slice(0,Math.max(count,60));
+ let list=SEL.length?shuffle(C.filter(c=>SEL.includes(c.id))):shuffle(pool).slice(0,count);
+ const out=[];
+ list.forEach(c=>{const t=THEN[c.id];if(t)out.push({t:t.n,y:t.y,n:0,ids:t.ids,fl:t.fl,countryId:c.id});out.push({t:c.n,y:String(YR||new Date().getFullYear()),n:1,ids:[c.id],fl:c.c,countryId:c.id})});
+ return{out,n:list.length};
+}
+
+/* ---------- COUNTRY HISTORY + VOICE NARRATION ---------- */
+const HISTORY = {"50":{"title":"Bangladesh","subtitle":"From ancient Bengal to an independent republic","events":[["Ancient Bengal","The region now known as Bangladesh was part of historic Bengal, a crossroads of river trade, farming, learning and regional kingdoms."],["Pala dynasty · c. 8th–12th centuries","The Pala rulers built a powerful Buddhist-led kingdom in Bengal and supported major centres of learning. Their influence weakened through succession struggles and the rise of rival powers."],["Sena dynasty · c. 11th–13th centuries","The Sena rulers expanded their authority in Bengal after the Palas. Their rule declined as new military powers entered the region."],["Bengal Sultanate · 14th–16th centuries","An independent sultanate made Bengal a wealthy centre of textile production, trade and architecture. Its power changed through internal rivalries and Mughal expansion."],["Mughal and British rule · 16th–20th centuries","Mughal administration brought Bengal into a larger empire. The East India Company gained control after the Battle of Plassey in 1757, followed by British colonial rule."],["1947–1971","East Bengal became East Pakistan in 1947. Political, linguistic and economic inequalities fuelled a movement for autonomy and then independence."],["1971 · Independence","After a liberation war, Bangladesh emerged as an independent country on 16 December 1971."]]},"356":{"title":"India","subtitle":"A long history of kingdoms, empires and a modern republic","events":[["Indus Valley Civilisation · c. 2600–1900 BC","One of the world's earliest urban civilisations flourished in the north-west of the subcontinent, with planned cities and long-distance trade."],["Maurya Empire · c. 322–185 BC","The Mauryas united large parts of the subcontinent. Ashoka's reign is remembered for imperial administration and his later support for Buddhism. The empire weakened after his death amid political change."],["Gupta period · c. 4th–6th centuries","Gupta rulers presided over major developments in mathematics, literature, art and science. Regional powers and external pressures contributed to the end of Gupta dominance."],["Delhi Sultanate · 1206–1526","Several dynasties ruled from Delhi and expanded across parts of the subcontinent. Rival kingdoms, rebellions and succession conflicts repeatedly challenged their power."],["Mughal Empire · 1526–1857","The Mughals built a large empire known for administration, architecture and cultural exchange. Later, regional powers and European companies gained influence as central authority weakened."],["British rule · 1858–1947","Following the 1857 uprising, the British Crown governed India directly. A broad independence movement eventually led to the end of colonial rule and Partition in 1947."],["Republic of India · 1950–present","India became a republic on 26 January 1950 and developed a parliamentary democracy with a federal system."]]},"156":{"title":"China","subtitle":"Dynastic states, imperial unification and the modern era","events":[["Early states and the Qin · 221 BC","Qin Shi Huang unified competing states and established the first imperial dynasty. The Qin state was powerful through centralisation, but harsh policies and unrest helped bring it down quickly."],["Han dynasty · 206 BC–220 AD","The Han expanded administration, trade routes and state institutions. Court struggles, rebellions and warlord conflict contributed to the dynasty's collapse."],["Tang and Song eras · 618–1279","These periods saw flourishing cities, trade, technology and culture. Military pressure and internal political challenges reshaped power."],["Mongol Yuan dynasty · 1271–1368","Kublai Khan established the Yuan dynasty in China. Rebellions, fiscal strain and political instability helped the Ming replace it."],["Ming dynasty · 1368–1644","The Ming restored Han-led rule and oversaw major building and maritime projects. Court factionalism, financial strain and rebellions weakened the dynasty."],["Qing dynasty · 1644–1912","The Qing expanded China's territory, but population pressure, internal rebellions and foreign conflicts weakened imperial rule. The 1911 Revolution ended the dynasty."],["Modern China · 1912–present","The Republic was founded in 1912. After decades of conflict, the People's Republic of China was established in 1949."]]},"392":{"title":"Japan","subtitle":"Imperial court, shogunates, modernisation and the post-war state","events":[["Early imperial state","Japan's early state developed around the imperial court, with political institutions influenced by exchanges with the Asian mainland."],["Heian and samurai era · 794 onward","Court culture flourished at Heian-kyo. Over time, warrior families gained power and military governments shaped politics."],["Tokugawa shogunate · 1603–1868","The Tokugawa shoguns brought long internal stability under a strict social order. Economic change and pressure to open the country challenged the system."],["Meiji Restoration · 1868","The emperor's authority was restored and Japan rapidly centralised and industrialised. Modernisation strengthened the state but also accompanied overseas expansion."],["Empire of Japan · 1895–1945","Japan expanded its control in East Asia through wars and colonial rule. Military expansion and the Second World War brought devastation and defeat in 1945."],["Post-war Japan · 1947–present","A new constitution established a parliamentary system. Japan rebuilt into a major industrial and technological economy."]]},"496":{"title":"Mongolia","subtitle":"Steppe confederations and the Mongol Empire","events":[["Steppe confederations","For centuries, nomadic confederations controlled important routes across the Eurasian steppe. Mobility, horse culture and alliances shaped their military and political power."],["Mongol unification · 1206","Temujin was proclaimed Genghis Khan after uniting major Mongol groups. Strong organisation, leadership and cavalry mobility helped the empire expand rapidly."],["Mongol Empire · 13th century","The empire connected vast parts of Eurasia and supported trade and communication across long distances. Succession disputes and the division into khanates weakened central unity."],["Yuan and successor khanates","Kublai Khan founded the Yuan dynasty in China, while other branches ruled separate regions. These successor states followed different political paths."],["Qing rule and independence","Mongolia came under Qing influence and rule. In the 20th century it moved toward independence and later became the Mongolian People's Republic in 1924."],["Modern Mongolia","Mongolia adopted a democratic constitution in 1992 and remains a sovereign state between Russia and China."]]},"364":{"title":"Iran","subtitle":"Ancient Persia, dynasties and the modern Iranian state","events":[["Achaemenid Empire · c. 550–330 BC","Cyrus the Great and his successors built a vast empire with provincial administration and major roads. The empire fell after Alexander of Macedon invaded."],["Parthian and Sasanian empires","These Iranian dynasties became major powers between the Mediterranean and Central Asia. Long wars with Rome and Byzantium, internal struggles and the Arab conquests ended Sasanian rule."],["Islamic-era dynasties","Various Persian and Turkic dynasties governed the region, while Persian language and culture remained influential across a wide area."],["Safavid dynasty · 1501–1736","The Safavids established Twelver Shi'ism as the state religion and strengthened a central Iranian monarchy. Later military and political crises weakened the dynasty."],["Qajar and Pahlavi eras","Iran faced foreign pressure and constitutional change under the Qajars. The Pahlavi dynasty later pursued centralisation and rapid modernisation."],["Islamic Republic · 1979–present","The 1979 Revolution ended the monarchy and established the Islamic Republic."]]},"276":{"title":"Germany","subtitle":"From fragmented states to unification and a federal republic","events":[["Holy Roman Empire · 962–1806","Central Europe contained many duchies, kingdoms and free cities under a loose imperial structure. Rivalries and decentralised authority limited unified control."],["German Confederation · 1815–1866","German-speaking states formed a loose association after the Napoleonic era. Prussia and Austria competed for influence."],["Unification · 1871","Prussia led the creation of the German Empire after wars against Denmark, Austria and France. Industrial growth strengthened the new state."],["World Wars and division · 1914–1990","Defeat in the First World War ended the monarchy. Nazi dictatorship led Germany into the Second World War. After 1945 the country was divided into occupation zones and then two states."],["Reunification · 1990–present","East and West Germany reunified on 3 October 1990. Modern Germany is a federal parliamentary republic."]]},"250":{"title":"France","subtitle":"Kingdom, revolution, empire and republic","events":[["Frankish kingdoms","Frankish rulers built kingdoms in western Europe after the fall of Roman authority. Over centuries, these lands developed into the French monarchy."],["Capetian and Valois monarchies","The French crown gradually strengthened its authority, though feudal lords and the Hundred Years' War challenged royal power."],["French Revolution · 1789","Financial crisis, social inequality and political conflict helped trigger the Revolution. The monarchy fell and France entered a period of radical political change."],["Napoleon and the First Empire · 1804–1815","Napoleon built a powerful state and reshaped law and administration across Europe. Coalition wars, overextension and defeat ended his rule."],["Republics and modern France","France experienced several changes of regime before establishing the Fifth Republic in 1958."]]},"826":{"title":"United Kingdom","subtitle":"Union, global empire and a modern constitutional state","events":[["Formation of the kingdoms","England, Scotland, Wales and Ireland followed distinct political histories before the modern United Kingdom took shape."],["Acts of Union · 1707 and 1801","The 1707 union joined England and Scotland into Great Britain. The 1801 union created the United Kingdom of Great Britain and Ireland."],["British Empire · 18th–20th centuries","Naval power, trade, industrialisation and colonial expansion created a global empire. Wars, independence movements and the cost of two world wars accelerated decolonisation."],["20th-century change","Most colonies became independent over the 20th century. Ireland's political status also changed, with most of the island leaving the UK in 1922."],["Modern United Kingdom","The UK is a parliamentary constitutional monarchy made up of England, Scotland, Wales and Northern Ireland."]]},"380":{"title":"Italy","subtitle":"Roman power, fragmented states and national unification","events":[["Roman Republic and Empire","Rome expanded from a city-state into a Mediterranean empire through alliances, institutions and military campaigns. Political crises and external pressures contributed to the western empire's fall in 476."],["Medieval city-states","After Roman rule, the peninsula was divided among kingdoms, papal territories and powerful trading cities."],["Renaissance","Italian cities such as Florence, Venice and Rome became influential centres of art, finance, science and learning."],["Unification · 1861–1870","The Risorgimento brought many states together into the Kingdom of Italy. Political leaders, popular movements and wars all contributed."],["Republic · 1946–present","After fascism and the Second World War, Italians voted to end the monarchy and establish a republic."]]},"724":{"title":"Spain","subtitle":"Iberian kingdoms, global expansion and constitutional democracy","events":[["Roman Hispania and Visigothic rule","Rome incorporated much of the Iberian Peninsula. After western Roman authority collapsed, Visigothic rulers governed much of the region."],["Al-Andalus and Christian kingdoms","Muslim rule began in much of Iberia in 711, while Christian kingdoms expanded over centuries. The process was gradual and regionally varied."],["Union of crowns and overseas empire","The marriage of Isabella of Castile and Ferdinand of Aragon strengthened dynastic union. Overseas conquest created a global empire, supported by American silver and trade."],["Imperial decline","Wars, financial pressures, rival powers and independence movements reduced Spain's imperial reach over time."],["Modern Spain","The Second Republic, Civil War and Franco dictatorship preceded the democratic transition after 1975 and the 1978 Constitution."]]},"792":{"title":"Turkey","subtitle":"Anatolia, the Ottoman Empire and the Turkish Republic","events":[["Anatolian and Seljuk history","Anatolia was home to ancient states and later became a major centre of Turkic Seljuk power after the 11th century."],["Ottoman rise · c. 1299 onward","The Ottoman state expanded from north-western Anatolia through military organisation, diplomacy and control of strategic routes."],["Ottoman Empire · 1453–1922","The conquest of Constantinople in 1453 made the Ottomans a major imperial power. Nationalist movements, economic strains and defeat in the First World War contributed to its end."],["Turkish War of Independence · 1919–1923","A nationalist movement led by Mustafa Kemal resisted partition plans and established the basis for a new state."],["Republic of Turkey · 1923–present","The republic was proclaimed in 1923 and undertook major legal, political and social reforms."]]},"643":{"title":"Russia","subtitle":"Principalities, tsardom, empire, Soviet Union and federation","events":[["Kievan Rus' · c. 9th–13th centuries","A network of East Slavic principalities developed around trade routes and Kyiv. Mongol invasions in the 13th century reshaped the region."],["Muscovy and the Tsardom","Moscow gradually became a centre of power. Ivan IV adopted the title of tsar in 1547, and the state expanded across northern Eurasia."],["Russian Empire · 1721–1917","Peter the Great proclaimed the empire after major reforms and wars. Industrial, social and political pressures contributed to revolution in 1917."],["Soviet Union · 1922–1991","The USSR became a major industrial and military power. Political repression, economic problems and national movements contributed to its dissolution in 1991."],["Russian Federation · 1991–present","The Russian Federation emerged as the largest successor state of the Soviet Union."]]},"840":{"title":"United States","subtitle":"Colonies, independence, expansion and a federal republic","events":[["Indigenous nations and European colonies","Long before European settlement, diverse Indigenous nations lived across North America. European colonisation later created competing colonies."],["Independence · 1776","Thirteen British colonies declared independence. The Revolutionary War and international support helped secure independence, recognised by Britain in 1783."],["Constitution · 1787–1789","The Constitution created a federal system with separated powers. The new republic expanded westward, often through conflict and the dispossession of Indigenous peoples."],["Civil War · 1861–1865","Conflict over slavery and the future of the Union led to civil war. Union victory preserved the United States and slavery was abolished."],["Modern United States","The country became a major industrial, economic and military power and developed into a constitutional federal republic."]]},"76":{"title":"Brazil","subtitle":"Portuguese colony, empire and federal republic","events":[["Portuguese Brazil · 1500 onward","Portugal claimed the territory and built a colonial economy based on agriculture, mining and enslaved labour."],["Independence · 1822","Pedro declared Brazil independent from Portugal. The country became an empire under the Braganza dynasty."],["Empire of Brazil · 1822–1889","The monarchy maintained territorial unity through periods of political conflict. Slavery was abolished in 1888, weakening support for the monarchy."],["Republic · 1889","A military coup ended the monarchy and established a republic."],["Modern Brazil","Brazil experienced periods of democracy and military rule before the current democratic constitution took effect in 1988."]]},"484":{"title":"Mexico","subtitle":"Mesoamerican civilisations, Spanish rule and independence","events":[["Mesoamerican civilisations","The region was home to major societies including the Maya and Mexica (Aztec). Their cities, trade and political systems shaped the region before Spanish conquest."],["Spanish conquest · 1519–1521","Spanish forces and Indigenous allies defeated the Mexica Empire. Epidemics, alliances and military conflict transformed the region."],["New Spain · 1521–1821","Spain governed the territory through a colonial viceroyalty. Social hierarchy, economic inequality and political change contributed to independence movements."],["Independence · 1821","Mexico became independent from Spain. It briefly became an empire before a republic was established."],["Modern Mexico","Revolution in the early 20th century reshaped politics, land reform and the modern state."]]},"604":{"title":"Peru","subtitle":"Andean civilisations and the Inca legacy","events":[["Ancient Andean societies","Civilisations such as Caral, Chavín, Moche and Wari developed complex settlements, agriculture and regional networks."],["Inca Empire · 15th–16th centuries","The Inca built an extensive Andean state through roads, administration, alliances and conquest. Civil war and the Spanish invasion weakened the empire."],["Spanish rule · 1530s–1824","Peru became a centre of Spanish colonial power in South America. Colonial rule relied on mining and forced labour systems."],["Independence","Peru declared independence in 1821; royalist forces were decisively defeated at Ayacucho in 1824."],["Modern Peru","The republic experienced cycles of military and civilian rule, reform and internal conflict."]]},"818":{"title":"Egypt","subtitle":"Ancient kingdoms, foreign rule and the modern republic","events":[["Ancient Egypt · c. 3100 BC onward","The Nile supported a long-lasting civilisation with powerful pharaohs, monumental architecture and complex administration."],["Ptolemaic and Roman periods","After Alexander's conquest, the Ptolemies ruled Egypt until Rome annexed it in 30 BC."],["Islamic and Ottoman eras","Arab rule began in the 7th century. Egypt later became an important Ottoman province and regional centre."],["Modernisation and British occupation","Muhammad Ali's dynasty pursued state reforms. British occupation began in 1882 and formal independence was declared in 1922."],["Republic of Egypt · 1952 onward","The 1952 revolution ended the monarchy. Egypt became a republic and played a major role in modern Middle Eastern politics."]]},"360":{"title":"Indonesia","subtitle":"Maritime kingdoms, colonial rule and independence","events":[["Srivijaya and Majapahit","Maritime powers such as Srivijaya and Majapahit influenced trade and culture across the Indonesian archipelago."],["Islamic sultanates","From the late medieval period, Muslim sultanates grew through trade networks and local political change."],["Dutch colonial rule","The Dutch expanded control over the archipelago over several centuries. Resistance and nationalist movements challenged colonial authority."],["Independence · 1945–1949","Independence was proclaimed in 1945. After a struggle and negotiations, the Netherlands recognised Indonesian sovereignty in 1949."],["Modern Indonesia","Indonesia became a republic with a diverse population spread across thousands of islands."]]},"586":{"title":"Pakistan","subtitle":"Indus civilisation, regional empires and independence","events":[["Indus Valley Civilisation","The region includes major sites of the Indus civilisation, including Harappa and Mohenjo-daro, known for planned urban settlements."],["Gandhara and successive empires","Parts of present-day Pakistan were shaped by Achaemenid, Mauryan, Indo-Greek, Kushan and later regional powers."],["Mughal and Sikh periods","Mughal authority influenced much of the region, followed by changing regional powers including the Sikh Empire in parts of Punjab."],["British rule and partition · 1947","British India was partitioned in 1947, creating Pakistan. The new state initially comprised western and eastern wings separated by Indian territory."],["Modern Pakistan","East Pakistan became independent Bangladesh in 1971. Pakistan continued as a republic in South Asia."]]},"4":{"title":"Afghanistan","subtitle":"Crossroads of empires and a modern state","events":[["Ancient crossroads","The region connected Central Asia, Iran and the Indian subcontinent and was influenced by Achaemenid, Greek, Mauryan and Kushan powers."],["Ghaznavid and Ghurid dynasties","Medieval dynasties based in the region expanded into parts of South and Central Asia and supported Persianate culture."],["Durrani Empire · 1747","Ahmad Shah Durrani founded an empire often regarded as a foundation of the modern Afghan state. Rivalries and changing regional power later reduced its reach."],["19th-century conflicts","Afghanistan became a buffer state amid rivalry between the British and Russian empires. Wars and diplomacy shaped its borders and foreign relations."],["Modern Afghanistan","The country experienced monarchy, republic, foreign intervention and repeated political upheaval during the 20th and 21st centuries."]]},"410":{"title":"Korea","subtitle":"Ancient kingdoms, division and two modern states","events":[["Three Kingdoms period","Goguryeo, Baekje and Silla competed for influence on the Korean Peninsula. Silla unified much of the peninsula in the 7th century with Tang assistance."],["Goryeo and Joseon","Goryeo gave Korea its modern name. The Joseon dynasty later ruled for more than five centuries and shaped Korean institutions and culture."],["Japanese colonial rule · 1910–1945","Japan annexed Korea in 1910. Korean resistance continued throughout colonial rule until Japan's defeat in 1945."],["Division · 1945–1953","The peninsula was divided into occupation zones after 1945. The Korean War ended in an armistice in 1953, not a peace treaty."],["Modern era","The peninsula remains divided between the Republic of Korea and the Democratic People's Republic of Korea."]]},"752":{"title":"Sweden","subtitle":"Kingdom, Baltic power and modern constitutional monarchy","events":[["Early kingdom","Swedish political unity developed gradually during the medieval period."],["Kalmar Union · 1397","Denmark, Norway and Sweden were joined under one monarch. Swedish resistance and political rivalry eventually ended the union's hold over Sweden."],["Swedish Empire · 17th century","Military reforms, taxation and Baltic campaigns made Sweden a major northern European power. Defeat in the Great Northern War reduced its empire."],["Constitutional change","Over time, royal power was limited and parliamentary institutions developed."],["Modern Sweden","Sweden is a constitutional monarchy and parliamentary democracy."]]},"616":{"title":"Poland","subtitle":"Kingdom, commonwealth, partitions and restored independence","events":[["Piast kingdom · 10th century","The early Polish state consolidated under the Piast dynasty and adopted Christianity in 966."],["Polish-Lithuanian Commonwealth · 1569","The union created a large political entity in central and eastern Europe. Internal political weaknesses and pressure from neighbouring powers contributed to its decline."],["Partitions · 1772–1795","Russia, Prussia and Austria partitioned Polish lands, removing Poland from the map as an independent state."],["Independence · 1918","Poland regained independence after the First World War as the empires that had partitioned it collapsed."],["Modern Poland","After Nazi and Soviet occupation during the Second World War and decades under communist rule, Poland transitioned to democracy in 1989."]]},"300":{"title":"Greece","subtitle":"Ancient city-states, Hellenistic kingdoms and modern independence","events":[["Ancient Greek city-states","Independent poleis such as Athens and Sparta developed distinctive political systems, trade networks and cultural traditions."],["Macedonian and Hellenistic era · 4th century BC","Philip II united much of Greece under Macedonian leadership. Alexander's conquests spread Greek language and culture across a vast region."],["Roman and Byzantine periods","Greece became part of the Roman world and later a central region of the Byzantine Empire."],["Ottoman rule and independence · 1821–1830","A revolution began in 1821. International involvement and sustained resistance led to recognition of an independent Greek state."],["Modern Greece","Greece developed through monarchy, republic, dictatorship and parliamentary democracy."]]},"8":{"title":"Albania","subtitle":"Illyrian roots, Ottoman rule and the road to independence","events":[["Ancient Illyrian communities · first millennium BC","The lands of modern Albania were home to ancient Illyrian-speaking communities. The region later became part of the wider Greek, Roman and Byzantine worlds."],["Roman and Byzantine eras · 2nd century BC onward","Rome expanded into the region during the Roman conquest of the Balkans. After the empire divided, the area remained connected to the eastern Roman, or Byzantine, world."],["Ottoman rule · late 15th century–1912","Ottoman forces gradually brought Albanian territories under imperial rule. Local communities preserved distinct languages and traditions, while resistance movements emerged at different times."],["League of Prizren · 1878","Albanian leaders organized the League of Prizren to defend the integrity of Albanian-inhabited lands and promote national rights during the decline of Ottoman power."],["Declaration of independence · 28 November 1912","The Assembly of Vlora declared Albania independent and established the first national government, led by Ismail Qemali."],["Italian invasion · 1939; communist era · 1944–1991","Italy invaded Albania in 1939. After the Second World War, a communist state took power and remained in place until the transition to political pluralism in the early 1990s."],["Democratic transition and NATO · 1991–2009","Albania began a difficult transition to a multiparty system and market economy. It joined NATO in 2009."]],"sources":[["Albanian National Historical Museum — Hall of Independence","https://www.mhk.gov.al/en/?elemenfolio=pavijoni-i-pavaresise-2"],["U.S. Office of the Historian — Albania","https://history.state.gov/countries/albania"]]},"12":{"title":"Algeria","subtitle":"Numidia, successive empires and the struggle for independence","events":[["Kingdoms of Numidia · 3rd–2nd centuries BC","Before Roman rule, Numidian kingdoms developed in North Africa. Rulers including Massinissa and Jugurtha played major roles in the region's politics."],["Roman province · 46 BC","After the defeat of King Juba I, Rome annexed Numidia and incorporated much of the region into its North African provincial system."],["Islamic dynasties · from the 7th century","Arab-led expansion reached the region in the 7th century. Over subsequent centuries, local and regional dynasties—including the Rostemids, Fatimids, Zirids and Zayyanids—shaped its political and cultural history."],["Ottoman Regency of Algiers · 16th century–1830","Algiers became an important Ottoman regency and Mediterranean power, with substantial local autonomy under its rulers."],["French conquest and colonial rule · 1830–1962","French forces invaded in 1830. Colonial rule transformed land ownership, government and society and faced repeated resistance."],["Algerian Revolution · 1 November 1954","The National Liberation Front launched the struggle that became the Algerian War of Independence. The conflict ended through the 1962 Evian agreements and ceasefire."],["Independence · 5 July 1962","Following a self-determination referendum, Algeria proclaimed independence on 5 July 1962 and established the People's Democratic Republic later that year."]],"sources":[["Algerian Ministry of Foreign Affairs — History of Algeria","https://www.mfa.gov.dz/discover-algeria/history-of-algeria"],["U.S. Office of the Historian — Algeria","https://history.state.gov/countries/algeria"]]},"24":{"title":"Angola","subtitle":"African kingdoms, Portuguese colonialism and independence","events":[["Kingdom of Kongo and regional states · before the 15th century","The region now called Angola contained established African polities, including the Kingdom of Kongo and the states of Ndongo and Matamba. Queen Njinga became a major leader of resistance to Portuguese expansion."],["Portuguese arrival · 1482","Portuguese navigators reached the mouth of the Congo River. Contact developed into trade, diplomacy, warfare and eventually colonial domination along the coast."],["Luanda founded · 1576","The Portuguese established Luanda as a settlement and colonial centre. The Atlantic slave trade became central to the colonial economy and caused profound harm across the region."],["Anti-colonial struggle · 1961","The armed struggle for national liberation began in 1961, involving several Angolan nationalist movements."],["Independence · 11 November 1975","Portugal granted Angola independence as its empire in Africa collapsed. Rival nationalist movements then fought for control of the new state."],["Civil war and peace process · 1975–2002","Angola endured a long civil war shaped by domestic political rivalry and international Cold War involvement. The Bicesse Accords (1991) and Lusaka Protocol (1994) were important but incomplete steps toward peace."],["End of the war and reconstruction · 2002 onward","The armed conflict ended in 2002. Angola then began a major period of reconstruction and expansion of public infrastructure and services."]],"sources":[["Embassy of Angola — History of Angola","https://www.angola.org/en/angola/historia"],["U.S. Office of the Historian — Angola","https://history.state.gov/countries/angola"],["Oxford Research Encyclopedia — The History of Angola","https://doi.org/10.1093/acrefore/9780190277734.013.180"]]},"32":{"title":"Argentina","subtitle":"Indigenous societies, Spanish rule and the making of a republic","events":[["Indigenous societies · before the 16th century","Many Indigenous peoples lived across the territory that is now Argentina, with distinct languages, economies and political traditions. Their histories long predate the modern state."],["Spanish expansion · 16th century","Spanish expeditions and settlements brought much of the region into the Spanish Empire. Colonial society developed around cities, trade routes, ranching and the wider imperial economy."],["Viceroyalty of the Río de la Plata · 1776","Spain created the Viceroyalty of the Río de la Plata, with Buenos Aires as its capital, to strengthen administration in the southern part of its American empire."],["May Revolution · 25 May 1810","After the political crisis in Spain caused by Napoleon's invasion, leaders in Buenos Aires formed the First Junta, an autonomous governing body. This began the process that led to independence."],["Declaration of independence · 9 July 1816","Delegates meeting in Tucumán declared the independence of the United Provinces in South America from Spanish rule."],["Constitution · 1853","After years of political conflict among provinces, a constitution was adopted in 1853, providing a framework for a federal republic. Buenos Aires joined the constitutional federation later in the decade."],["Return to democracy · 1983","Following years of military dictatorship and the 1976–1983 period of state terror, civilian constitutional government returned with the election of Raúl Alfonsín in 1983."]],"sources":[["Argentine Ministry of Foreign Affairs — About Argentina","https://etail.cancilleria.gob.ar/en/about-argentina"],["Argentine National Ministry of Education — History of Argentina (PDF)","https://bnm.educacion.gob.ar/digital/documentos/EL006887.pdf"]]},"36":{"title":"Australia","subtitle":"First Nations histories, British colonisation and federation","events":[["First Nations Australia · at least 60,000 years","Aboriginal and Torres Strait Islander peoples have lived on these lands for at least 60,000 years, developing diverse cultures, languages, laws and connections to Country."],["British colonisation · from 1788","British colonisation began in 1788. It brought dispossession and profound disruption to First Nations communities, while six separate colonies gradually developed."],["Federation movement · 1890s","Representatives and voters in the colonies debated and approved a constitution through conventions and referendums. Federation was a political process involving the six colonies, not a single person's act."],["Commonwealth of Australia · 1 January 1901","New South Wales, Victoria, Queensland, South Australia, Western Australia and Tasmania united under the Constitution to form the Commonwealth of Australia."],["1967 referendum","Australians voted to change the Constitution so Aboriginal and Torres Strait Islander peoples could be included in the national population count and the Commonwealth Parliament could make laws for them."],["Mabo decision · 1992","The High Court's Mabo decision rejected the legal doctrine of terra nullius and recognised that native title could survive British acquisition of sovereignty, subject to Australian law."],["Contemporary Australia","Australia developed as a federal parliamentary democracy. Its history continues to include debates about First Nations recognition, reconciliation, migration and national identity."]],"sources":[["Australian Parliamentary Education Office — Federation of Australia","https://peo.gov.au/understand-our-parliament/history-of-parliament/federation/the-federation-of-australia"],["Australian Parliamentary Education Office — 1967 referendum","https://peo.gov.au/understand-our-parliament/history-of-parliament/"],["Australian Institute of Aboriginal and Torres Strait Islander Studies","https://aiatsis.gov.au/"]]},"40":{"title":"Austria","subtitle":"From the Habsburg lands to a modern republic","events":[["Early settlement and Noricum · first millennium BC","The area of modern Austria was inhabited in prehistoric times. Celtic communities formed the kingdom of Noricum, which later came under Roman influence."],["Name Austria recorded · 996","The name 'Ostarichi', an early form of Austria, appears in a document dated 996."],["Habsburg rule · 1278–1918","The Habsburg dynasty established long-lasting rule over Austrian lands and eventually led a multi-ethnic Central European empire. In 1867, the Dual Monarchy of Austria-Hungary was created."],["Republic proclaimed · 12 November 1918","As Austria-Hungary collapsed at the end of the First World War, the Republic of Austria was proclaimed."],["Anschluss · March 1938","Nazi Germany annexed Austria. The Nazi period brought persecution, the Holocaust and the involvement of Austrians in Nazi crimes."],["State Treaty and neutrality · 1955","The Austrian State Treaty of 15 May 1955 ended the four-power occupation and restored Austria's sovereignty. Austria subsequently declared permanent neutrality."],["European Union · 1995","Austria joined the European Union on 1 January 1995 and became more closely integrated into European political and economic institutions."]],"sources":[["Austrian Federal Ministry for European and International Affairs — History","https://www.bmeia.gv.at/oev-wien/about-austria/history/"],["U.S. Office of the Historian — Austria","https://history.state.gov/countries/austria"]]},"56":{"title":"Belgium","subtitle":"A crossroads of Europe and an independent constitutional monarchy","events":[["Roman and medieval Low Countries","The lands of modern Belgium were part of the Roman world and later a patchwork of medieval counties and duchies. Their position made the region an important centre of European trade and urban life."],["Burgundian and Habsburg periods · 15th–18th centuries","Much of the region came under Burgundian and then Habsburg rule. It was often described as the Low Countries or the Southern Netherlands."],["Belgian Revolution · 1830","An uprising in 1830 led to the formation of a provisional government and the separation of Belgium from the United Kingdom of the Netherlands."],["Independence and Constitution · 1830–1831","Belgium proclaimed independence in November 1830. A constitution was promulgated in February 1831, and Leopold I took the constitutional oath as the first King on 21 July 1831."],["World Wars · 1914–1918 and 1940–1945","Belgium was invaded by Germany in both world wars and experienced occupation, destruction and resistance."],["European integration · after 1945","Belgium became a founding participant in post-war European cooperation, including the European Coal and Steel Community and the European Economic Community."],["Federal state reforms · from 1970","A series of constitutional reforms transformed Belgium from a unitary state into a federal state, recognising regional and language-community institutions."]],"sources":[["The Belgian Monarchy — History","https://www.monarchie.be/en/royal-family/history"],["Belgian Federal Public Service Foreign Affairs — Diplomatic Archives","https://diplomatie.belgium.be/en/archives/heritage/diplomatic-archive"],["Belgian Senate — Parliament explained (PDF)","https://www.senate.be/doc/OPENHUIS_A5_UK.pdf"]]},"204":{"title":"Benin","subtitle":"Dahomey, colonial rule and democratic renewal","events":[["Kingdom of Dahomey · 17th–19th centuries","The Kingdom of Dahomey emerged on the Abomey plateau and became a powerful, centralised West African state with a structured administration and a distinctive military history."],["Atlantic slave trade · 17th–19th centuries","The coast around Ouidah became a major site in the transatlantic slave trade. Enslaved Africans were forcibly transported across the Atlantic, leaving a lasting legacy in Benin and the wider region."],["French conquest and colonial rule · late 19th century–1960","French forces defeated Dahomey and established colonial rule. The territory became the French colony of Dahomey."],["Independence · 1 August 1960","Dahomey became independent from France on 1 August 1960."],["People's Republic and name change · 1975","In 1975 the country adopted the name People's Republic of Benin and a Marxist-Leninist political orientation. The name Benin was retained after later political reforms."],["National Conference · February 1990","A national conference brought together political and civil society representatives and opened the way to multiparty democracy and a new constitutional order."],["Constitutional republic · 11 December 1990","A new constitution established the Republic of Benin and the framework for a multiparty democratic system."],["Return of royal treasures · 2021","France returned 26 royal objects taken from the Kingdom of Dahomey in 1892, an important moment in debates about cultural heritage and restitution."]],"sources":[["Honorary Consulate of Benin in Liège — History","https://consulatdubenin.com/en/benin/history"],["Oxford Reference — Benin (Dahomey)","https://academic.oup.com/reference/62328/reference-article-abstract/553799333"]]},"64":{"title":"Bhutan","subtitle":"Himalayan traditions, unification and constitutional monarchy","events":[["Early settlements and Buddhism · before 8th century","Archaeological evidence points to early settlement in Bhutan. Recorded history is closely connected with the arrival and spread of Buddhism in the 8th century."],["Padmasambhava's visit · 747","Bhutanese tradition remembers the Buddhist master Padmasambhava, known locally as Guru Rinpoche, as bringing Vajrayana Buddhism to the region."],["Unification and dual system · 17th century","Zhabdrung Ngawang Namgyal unified much of Bhutan and established a dual system of religious and temporal administration in 1651."],["Hereditary monarchy · 17 December 1907","Ugyen Wangchuck was unanimously elected the first hereditary King of Bhutan, bringing the country under a central monarchy."],["National Assembly · 1953","The Third King, Jigme Dorji Wangchuck, established the National Assembly as part of a programme of political and social modernisation."],["United Nations membership · 1971","Bhutan joined the United Nations, expanding its formal participation in international affairs."],["Constitution and democracy · 2008","Bhutan adopted its first written Constitution in 2008 and held its first parliamentary elections, becoming a democratic constitutional monarchy."]],"sources":[["Royal Bhutanese Embassy, New Delhi — History","https://www.mfa.gov.bt/rbedelhi/bhutan-at-glance/history/"],["Bhutan National Statistics Bureau — Statistical Yearbook 2025","https://nsb.gov.bt/wp-content/uploads/2026/09/Statistical-Yearbook-2025.pdf"],["United Nations — Bhutan Core Document","https://digitallibrary.un.org/record/4018395/files/HRI_CORE_BTN_2023-EN.pdf"]]}};
+let currentStory = null;
+let preferredVoice = null;
+function pickUSVoice(){
+ if(!('speechSynthesis' in window))return null;
+ const v=speechSynthesis.getVoices(),us=v.filter(x=>/^en[-_]US$/i.test(x.lang)),en=v.filter(x=>/^en/i.test(x.lang));
+ const fem=/female|zira|samantha|karen|victoria|susan|aria|jenny|hazel|libby|sonia|serena|allison|ava|joanna|google us english|x-(tpf|tpc|sfg|iob|iog)/i,male=/\bmale\b|david|guy|christopher|eric|roger|brian|daniel|matthew|aaron|andrew|james|alex|fred|tom|mark|x-(tpd|iol|iom)/i;
+ return us.find(x=>fem.test(x.name))||us.find(x=>!male.test(x.name))||en.find(x=>fem.test(x.name))||en.find(x=>!male.test(x.name))||en[0]||null;
+}
+function makeStory(st){
+ const entry=HISTORY[String(st.countryId)];
+ const country=C.find(c=>c.id===st.countryId);
+ if(entry)return entry;
+ const label=country?.n||st.t;
+ return {title:label,subtitle:"A journey through the country's past and present",events:[
+  ["Early societies and regional history",`The story of ${label} begins with the communities, cultures and traditions that shaped this land across generations.`],
+  ["The making of the modern country",`Over time, changing leadership, important decisions and relationships with neighbouring regions helped shape the country we know today.`],
+  ["The story continues",`${label} continues to develop through the lives, ideas and achievements of its people. Its history remains an important part of the wider story of the world.`]
+ ]};
+}
+function storyText(story){
+ const label=story.title||"this country";
+ const opening=story.open||`Let's explore the history of ${label}.`;
+ const body=story.events.map(e=>`${e[0]}. ${e[1]}`).join(" ");
+ const closing=story.open?'':`And that is another chapter in the continuing story of ${label}.`;
+ return `${opening} ${body} ${closing}`;
+}
+function escapeHTML(v){return String(v).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;')}
+function renderHistory(story){
+ $('histTitle').textContent=story.title+(story.facts?'':" HISTORY");
+ $('histSub').textContent=story.subtitle||"A journey through the country's past and present";
+ const refs=story.sources||[];
+ let sourceBox=$('histSources');
+ if(!sourceBox){sourceBox=document.createElement('div');sourceBox.id='histSources';sourceBox.className='history-sources';$('histEvents').after(sourceBox);}
+ $('histPhotos').className=(story.photos||[]).length>2?'sm':'';
+ $('histPhotos').innerHTML=(story.photos||[]).map(p=>`<figure><img src="${escapeHTML(p[1])}" alt="" referrerpolicy="no-referrer" onerror="this.parentNode.remove()"><figcaption>${escapeHTML(p[0])}</figcaption></figure>`).join('');
+ $('histEvents').innerHTML=story.events.map(e=>`<div class="hevent"><b>${escapeHTML(e[0])}</b><p>${escapeHTML(e[1])}</p></div>`).join("");
+ sourceBox.innerHTML=refs.length?'<b>RESEARCH SOURCES</b><ul>'+refs.map(r=>`<li><a href="${r[1]}" target="_blank" rel="noopener noreferrer">${escapeHTML(r[0])}</a></li>`).join('')+'</ul>':'';
+ $('historyPanel').classList.add('show');
+}
+function thenStory(st){
+ const label=st.t,yr=st.y;
+ const cc=C.find(c=>c.id===st.countryId);
+ const modern=cc?cc.n:null;
+ return {title:label,subtitle:`The map around the year ${yr}`,events:[
+  [`${label} · ${yr}`,`Around the year ${yr}, ${label} appears on the map of the world. Borders, rulers and names were very different from the countries we know today.`],
+  [`A changing map`,`Wars, treaties, trade and new ideas slowly redrew the borders of the world.${modern?` Over time, this region became part of the story of ${modern}.`:''}`]
+ ]};
+}
+function storyFor(st){if(st.n&&(Q||YR)){const f=FR[st.countryId];if(f&&f.events.length)return f}if(st.n){const b=makeStory(st),n=NR[st.countryId];return n?{...b,events:[...b.events,...n.ev],photos:n.photos,sources:[...(b.sources||[]),...n.src]}:b}return thenStory(st)}
+let speakSeq=0;
+function makeChunks(words){
+ const ch=[];let cur=null;
+ words.forEach((w,i)=>{
+  if(!cur)cur={i0:i,s:w.start};
+  cur.i1=i+1;cur.e=w.end;
+  const len=cur.e-cur.s;
+  if(((/[.!?]$/.test(w.word)&&len>=40)||(/[,;:]$/.test(w.word)&&len>=130)||len>190)){ch.push(cur);cur=null}
+ });
+ if(cur)ch.push(cur);
+ return ch;
+}
+async function speakStory(story){
+ const tok=++speakSeq;
+ const sub=$('subtitles');
+ const text=storyText(story);
+ const words=[...text.matchAll(/\S+/g)].map(m=>({start:m.index,end:m.index+m[0].length,word:m[0]}));
+ sub.innerHTML='<div class="tickerTrack">'+words.map((x,i)=>`<span class="word" data-word="${i}">${escapeHTML(x.word)}</span>`).join(' ')+'</div>';
+ const track=sub.querySelector('.tickerTrack');
+ const spans=[...track.querySelectorAll('.word')];
+ sub.classList.add('show');
+ const R=spans.map(e=>e.offsetLeft+e.offsetWidth);          // right edge of every word inside the track
+ const pxChar=(R[R.length-1]||1)/text.length;
+ const V=pxChar*13;                                          // base news-ticker speed (px/s): constant glide
+ const padR=()=>sub.clientWidth*0.03;
+ let corr=0,head=0,anchor=0,shown=0,last=-1,raf=0,lastT=performance.now(),running=true;
+ track.style.transform=`translateX(${sub.clientWidth}px)`;
+ // Constant-speed right-to-left ticker. The speech only nudges the speed a little (never stops it),
+ // so the text glides smoothly like a TV news channel and stays in sync with the voice.
+ const tick=n=>{
+  if(!running)return;
+  const dt=Math.min(.1,(n-lastT)/1000);lastT=n;
+  const err=anchor-head;
+  corr+=(Math.max(-.3*V,Math.min(.6*V,err*.4))-corr)*Math.min(1,dt*4);let vel=V+corr;
+  
+  head+=vel*dt;
+  const lim=R[R.length-1]||0;
+  if(head>lim)head=lim;
+  while(shown<spans.length&&R[shown]<=head+1){spans[shown].classList.remove('fut');shown++}
+  track.style.transform=`translateX(${(sub.clientWidth-padR()-head).toFixed(2)}px)`;
+  raf=requestAnimationFrame(tick);
+ };
+ raf=requestAnimationFrame(tick);
+ // map every spoken word to its own word in the history panel (by character position), so the yellow marker follows the exact line being read
+ const pmap=new Map();
+ {let cursor=0;
+  $('histEvents').querySelectorAll('p').forEach(p=>{
+   const raw=p.textContent,at=text.indexOf(raw,cursor);
+   if(at<0)return;cursor=at+raw.length;
+   let html='';for(const m of raw.matchAll(/\S+|\s+/g)){html+=/\S/.test(m[0])?`<span class="word" data-o="${at+m.index}">${escapeHTML(m[0])}</span>`:m[0]}
+   p.innerHTML=html;
+  });
+  $('historyPanel').querySelectorAll('.word[data-o]').forEach(e=>pmap.set(+e.dataset.o,e));
+ }
+ let activeEl=null;
+ const show=idx=>{
+  if(idx<0||idx>=words.length||idx<=last)return;
+  last=idx;anchor=R[idx];
+  const el=pmap.get(words[idx].start);
+  if(el){
+   if(activeEl)activeEl.classList.remove('active');
+   el.classList.add('active');activeEl=el;
+   const pn=$('historyPanel'),tp=el.offsetTop-pn.scrollTop,bt=tp+el.offsetHeight;
+   if(bt>pn.clientHeight-10)pn.scrollTop+=bt-pn.clientHeight+30;else if(tp<10)pn.scrollTop-=30-tp;
+  }
+ };
+ const canSpeak='speechSynthesis' in window;
+ if(canSpeak){try{speechSynthesis.cancel()}catch(e){} await sleep(120)}
+ preferredVoice=canSpeak?pickUSVoice():null;
+ show(0);
+ // Speak one short sentence at a time: long single utterances get cut off by phone browsers.
+ const speakChunk=ch=>new Promise(res=>{
+  const t=text.slice(ch.s,ch.e).replace(/\b[A-Z]{4,}\b/g,m=>m[0]+m.slice(1).toLowerCase());
+  const est=Math.max(1500,t.length*70);
+  let fin=false,started=false,gotB=false,sim=null,wd=null,sw=null,bw2=null;
+  const end=()=>{if(fin)return;fin=true;clearInterval(sim);clearTimeout(wd);clearTimeout(sw);clearTimeout(bw2);show(ch.i1-1);res()};
+  const startSim=()=>{
+   if(sim||fin)return;const from=performance.now();
+   sim=setInterval(()=>{
+    if(tok!==speakSeq){end();return}
+    if(gotB){clearInterval(sim);sim=null;return}
+    const p=(performance.now()-from)/est,c=ch.s+Math.min(1,p)*(ch.e-ch.s);
+    let i=words.findIndex((w,k)=>k>=ch.i0&&c<w.end);if(i<0)i=ch.i1-1;
+    show(Math.min(i,ch.i1-1));
+    if(p>=1&&!started)end();
+   },80);
+  };
+  wd=setTimeout(end,est*2.8+4000);
+  if(!canSpeak){startSim();return}
+  const u=new SpeechSynthesisUtterance(t);
+  u.lang='en-US';u.rate=.91;u.pitch=1.05;u.volume=1;if(preferredVoice)u.voice=preferredVoice;
+  u.onstart=()=>{started=true;show(ch.i0);bw2=setTimeout(()=>{if(!fin&&!gotB)startSim()},700)};
+  u.onboundary=e=>{
+   if(typeof e.charIndex!=='number')return;
+   gotB=true;started=true;
+   const g=ch.s+e.charIndex;
+   let i=words.findIndex(w=>g>=w.start&&g<w.end);if(i<0)i=words.findIndex(w=>w.start>=g);
+   show(i);
+  };
+  u.onend=end;
+  u.onerror=()=>{if(tok!==speakSeq||started){end();return}startSim()};
+  sw=setTimeout(()=>{if(!fin&&!started)startSim()},1500);
+  try{speechSynthesis.speak(u)}catch(e){startSim()}
+ });
+ for(const ch of makeChunks(words)){
+  if(tok!==speakSeq)break;
+  await speakChunk(ch);
+ }
+ running=false;cancelAnimationFrame(raf);
+ if(tok===speakSeq)sub.classList.remove('show');
+}
+
+const IC={};
+function hexToRgb(h){h=h.replace('#','');return[parseInt(h.slice(0,2),16),parseInt(h.slice(2,4),16),parseInt(h.slice(4,6),16)]}
+function rgbHex(r,g,b){return'#'+[r,g,b].map(v=>Math.max(0,Math.min(255,Math.round(v))).toString(16).padStart(2,'0')).join('')}
+function mixHex(h,t,k){const a=hexToRgb(h),b=hexToRgb(t);return rgbHex(a[0]+(b[0]-a[0])*k,a[1]+(b[1]-a[1])*k,a[2]+(b[2]-a[2])*k)}
+/* most prominent real colour of the flag (white/black ignored) -> colour of the eyes */
+function irisColor(src){
+ if(IC[src])return IC[src];
+ return IC[src]=new Promise(res=>{
+  const im=new Image();im.crossOrigin='anonymous';
+  im.onload=()=>{try{
+   const cw=64,ch=40,c=document.createElement('canvas');c.width=cw;c.height=ch;
+   const x=c.getContext('2d');x.drawImage(im,0,0,cw,ch);
+   const d=x.getImageData(0,0,cw,ch).data,bk={};let dark=0;
+   for(let i=0;i<d.length;i+=4){
+    const r=d[i],g=d[i+1],b=d[i+2],al=d[i+3];if(al<128)continue;
+    const mx=Math.max(r,g,b),mn=Math.min(r,g,b),sat=mx?(mx-mn)/mx:0;
+    if(mx>222&&sat<.2)continue;
+    if(mx<55){dark++;continue}
+    if(sat<.18&&mx>150)continue;
+    const k=(r>>5)<<6|(g>>5)<<3|(b>>5),o=bk[k]||(bk[k]={n:0,w:0,r:0,g:0,b:0});
+    const w=1+sat*2;o.n++;o.w+=w;o.r+=r*w;o.g+=g*w;o.b+=b*w;
+   }
+   let best=null;for(const k in bk)if(!best||bk[k].w>best.w)best=bk[k];
+   if(best&&best.w>8){res(rgbHex(best.r/best.w,best.g/best.w,best.b/best.w));return}
+   res(dark>20?'#3b4250':null);
+  }catch(e){res(null)}};
+  im.onerror=()=>res(null);
+  im.src=src;
+ });
+}
+function eyeSpot(geom){
+ let best=null,ba=-1;
+ const polys=geom.type==='MultiPolygon'?geom.coordinates:[geom.coordinates];
+ polys.forEach(c=>{const g={type:'Polygon',coordinates:c};const a=d3.geoArea(g);if(a>ba){ba=a;best=g}});
+ const bb=path.bounds(best);
+ let [x,y]=path.centroid(best);
+ if(!isFinite(x)||!isFinite(y)){x=(bb[0][0]+bb[1][0])/2;y=(bb[0][1]+bb[1][1])/2}
+ const inside=(px,py)=>{try{const ll=proj.invert([px,py]);return !!ll&&d3.geoContains(best,ll)}catch(e){return true}};
+ if(inside(x,y))return[x,y];
+ let bd=1e18,bp=[x,y];
+ for(let i=0;i<=24;i++)for(let j=0;j<=24;j++){
+  const px=bb[0][0]+(bb[1][0]-bb[0][0])*i/24,py=bb[0][1]+(bb[1][1]-bb[0][1])*j/24;
+  if(inside(px,py)){const d=Math.hypot(px-x,py-y);if(d<bd){bd=d;bp=[px,py]}}
+ }
+ return bp;
+}
+/* two animated eyes drawn on the country itself (angry red = THEN, bright cyan = NOW) */
+function makeEyes(sh,geom,bw,bh,then,col){
+ const [px,py]=eyeSpot(geom);
+ const w=Math.min(bw*.17,bh*.34),h=w*1.18,rx=w/2,ry=h/2,sw=w*.075,sep=w*.62;
+ const base=col||(then?'#e01616':'#17b6dc'),c2=base,c1=mixHex(base,'#ffffff',.5),c3=mixHex(base,'#000000',.55);
+ const yo=then?-h*.40:-h*.40,yi=then?-h*.02:-h*.20;
+ let defs=`<defs><radialGradient id="irG" cx=".38" cy=".32" r=".8"><stop offset="0" stop-color="${c1}"/><stop offset=".55" stop-color="${c2}"/><stop offset="1" stop-color="${c3}"/></radialGradient>`;
+ let body='';
+ [-1,1].forEach(side=>{
+  const id=side<0?'L':'R',xo=side*rx,xi=-side*rx,m=(yi-yo)/(xi-xo);
+  const yA=yo+m*(side*w-xo),yB=yi+m*(-side*w-xi);
+  defs+=`<clipPath id="lid${id}"><polygon points="${side*w},${yA} ${-side*w},${yB} ${-side*w},${h*2} ${side*w},${h*2}"/></clipPath><clipPath id="sh${id}"><ellipse rx="${rx+sw}" ry="${ry+sw}"/></clipPath>`;
+  body+=`<g transform="translate(${side*sep},0)"><g class="eyeBlink">
+   <g clip-path="url(#lid${id})">
+    <ellipse rx="${rx}" ry="${ry}" fill="#fff" stroke="#0a1a1f" stroke-width="${sw}"/>
+    <g class="eyeLook" style="--dx:${w*.085}px;--dy:${w*.04}px">
+     <circle cy="${h*.05}" r="${w*.37}" fill="url(#irG)" stroke="#0a1a1f" stroke-width="${sw*.5}"/>
+     <circle cy="${h*.05}" r="${w*.17}" fill="#0a1218"/>
+     <circle cx="${-w*.11}" cy="${-h*.06}" r="${w*.085}" fill="#fff"/>
+     <circle cx="${w*.09}" cy="${h*.17}" r="${w*.04}" fill="#fff" opacity=".9"/>
+    </g>
+   </g>
+   <g clip-path="url(#sh${id})"><line x1="${xo*1.6}" y1="${yo+m*(xo*1.6-xo)}" x2="${xi*1.6}" y2="${yo+m*(xi*1.6-xo)}" stroke="#0a1a1f" stroke-width="${sw*1.5}" stroke-linecap="round"/></g>
+  </g></g>`;
+ });
+ defs+='</defs>';
+ const g=sh.append('g').attr('transform',`translate(${px},${py})`);
+ g.append('g').attr('class','eyeG').html(defs+body);
+ return g.select('.eyeG');
+}
+if('speechSynthesis'in window)speechSynthesis.onvoiceschanged=()=>{preferredVoice=pickUSVoice()};
+
+/* cloud visibility follows camera scale: clouds stay in the world view, fade out on country close-ups */
+
+/* ---------- QUESTION / YEAR MODE ---------- */
+let Q='',YR=0;try{Q=localStorage.getItem('wt_q')||'';YR=+localStorage.getItem('wt_y')||0}catch(e){}
+const FP={},FR={},WB={},LD={},WL={},NP={},NR={};let PRE=null;
+const WBK={gdp:'NY.GDP.MKTP.CD',gdppc:'NY.GDP.PCAP.CD',pop:'SP.POP.TOTL',area:'AG.SRF.TOTL.K2'};
+const RANK=/most|highest|richest|biggest|largest|top|greatest|বেশি/i;
+const NM={gdp:'economy (GDP)',gdppc:'income per person',pop:'population',area:'land area',leader:'president / prime minister',capital:'capital',currency:'currency',language:'language',history:'history'};
+function topics(q){const R=[['gdp',/\btrillion|\bbillion|\bmoney|rich|wealth|econom|dollar|টাকা|\bgdp\b(?!\s*per)/i],['gdppc',/per capita|per person|income/i],['pop',/popul|citizen|inhabit|how many people/i],['area',/\barea\b|square|\bkm\b|land size/i],['leader',/president|prime minister|leader|\bking\b|queen|ruler|head of|chancellor|emperor|sultan/i],['capital',/capital/i],['currency',/currenc/i],['language',/language/i],['history',/histor|\bpast\b/i]];return R.map(([k,r])=>{const m=r.exec(q);return m?[k,m.index]:null}).filter(Boolean).sort((a,b)=>a[1]-b[1]).map(x=>x[0])}
+const TP=()=>{const t=Q?topics(Q):[];return t.length?t:(YR?['history','leader','pop','gdp']:[])};
+const tc=s=>s.toLowerCase().replace(/(^|[\s(-])([a-z])/g,(m,a,b)=>a+b.toUpperCase());
+const cap=s=>s[0].toUpperCase()+s.slice(1);
+const num=(v,d)=>String(+v.toFixed(d));
+const money=v=>v>=1e12?num(v/1e12,2)+' trillion US dollars':v>=1e9?num(v/1e9,2)+' billion US dollars':v>=1e6?num(v/1e6,2)+' million US dollars':Math.round(v).toLocaleString('en-US')+' US dollars';
+const popf=v=>v>=1e9?num(v/1e9,2)+' billion':v>=1e6?num(v/1e6,2)+' million':Math.round(v).toLocaleString('en-US');
+const dfmt=s=>{const d=new Date(s);if(isNaN(d))return null;return s.slice(5,10)==='01-01'?String(d.getUTCFullYear()):d.toLocaleDateString('en-US',{year:'numeric',month:'long',day:'numeric',timeZone:'UTC'})};
+const wbFetch=(ind,q)=>Promise.race([fetch(`https://api.worldbank.org/v2/country/all/indicator/${ind}?format=json&per_page=400&${q}`).then(r=>r.json()).then(j=>{const m={};(j[1]||[]).forEach(o=>{if(o.value!=null)m[o.country.id]={v:o.value,y:o.date}});return m}),sleep(9000).then(()=>({}))]).catch(()=>({}));
+const wbLoad=ind=>WB[ind]||(WB[ind]=wbFetch(ind,'mrnev=1'));
+const wbYear=(ind,y)=>WB[ind+'@'+y]||(WB[ind+'@'+y]=wbFetch(ind,'date='+y));
+let wdChain=Promise.resolve();
+const wdGet=async q=>{for(let i=0;i<3;i++){try{const r=await fetch('https://query.wikidata.org/sparql?format=json&query='+encodeURIComponent(q));if(r.ok)return await r.json();if(r.status!==429&&r.status<500)break}catch(e){}await sleep(1200*(i+1))}throw new Error('wd')};
+const wdq=q=>{const p=wdChain.then(()=>wdGet(q));wdChain=p.then(()=>sleep(120),()=>sleep(120));return p};
+const tmo=d=>sleep(20000).then(()=>d);
+const wdApi=p=>fetch('https://www.wikidata.org/w/api.php?format=json&origin=*&'+p).then(r=>{if(!r.ok)throw new Error('wd');return r.json()});
+const QID={};
+const countryQ=iso=>QID[iso]||(QID[iso]=wdApi('action=query&list=search&srlimit=1&srsearch='+encodeURIComponent('haswbstatement:P297='+iso)).then(j=>{const t=((j.query||{}).search||[])[0];if(!t)throw new Error('q');return t.title}).catch(e=>{delete QID[iso];throw e}));
+const tval=s=>{const t=s&&s.datavalue&&s.datavalue.value&&s.datavalue.value.time;return t?t.replace(/^\+/,'').replace(/-00/g,'-01'):''};
+async function claims(q,prop){const j=await wdApi('action=wbgetclaims&entity='+q+'&property='+prop);return (j.claims&&j.claims[prop])||[]}
+const stm=c=>{if(!c||c.rank==='deprecated'||!c.mainsnak||c.mainsnak.snaktype!=='value')return null;const q=c.qualifiers||{};return {id:c.mainsnak.datavalue.value.id,st:tval((q.P580||[])[0]),en:tval((q.P582||[])[0]),pref:c.rank==='preferred'}};
+async function labels(ids){const L={};ids=[...new Set(ids)].slice(0,50);if(!ids.length)return L;const j=await wdApi('action=wbgetentities&props=labels&languages=en&ids='+ids.join('|'));Object.values(j.entities||{}).forEach(e=>{if(e.labels&&e.labels.en)L[e.id]=e.labels.en.value});return L}
+async function photoOf(qid){try{const c=await claims(qid,'P18'),b=c.find(x=>x.rank==='preferred')||c[0],v=b&&b.mainsnak&&b.mainsnak.datavalue&&b.mainsnak.datavalue.value;return v?'https://commons.wikimedia.org/wiki/Special:FilePath/'+encodeURIComponent(v)+'?width=300':null}catch(e){return null}}
+/* returns the picked office holders (previous -> current, or the holder of year y) with photos; null = could not be loaded */
+function leaderLoad(iso,y){const k=iso+(y?'@'+y:'');return LD[k]||(LD[k]=Promise.race([(async()=>{
+ const q=await countryQ(iso),rows=[],Y=String(y).padStart(4,'0');
+ for(const [role,prop] of [['head of state','P35'],['head of government','P6']]){
+  (await claims(q,prop)).map(stm).filter(Boolean).forEach(s=>{
+   if(y){if(!s.st||s.st>Y+'-12-31T23:59:59Z'||(s.en&&s.en<Y+'-01-01T00:00:00Z'))return}else if(s.en&&s.en<'1980-01-01')return;
+   rows.push({role,qid:s.id,st:s.st,en:s.en,pref:s.pref})})}
+ const lab=await labels(rows.map(r=>r.qid));rows.forEach(r=>{r.name=lab[r.qid]||r.qid});
+ const items=pickLeaders(rows,y);await Promise.all(items.map(async it=>{it.img=await photoOf(it.qid)}));
+ return items})(),tmo(null)]).catch(()=>null).then(r=>{if(r===null)delete LD[k];return r}))}
+/* previous -> current office holder per post (current mode) or the holder in the chosen year */
+function pickLeaders(rows,y){const out=[],now=Date.now();
+ ['head of state','head of government'].forEach(role=>{const R=rows.filter(r=>r.role===role&&!/^Q\d+$/.test(r.name));if(!R.length)return;
+  if(y){out.push({...R.reduce((a,b)=>b.st>a.st?b:a),kind:'year'});return}
+  const act=r=>!r.en||new Date(r.en)>now,A=R.filter(act),AP=A.filter(r=>r.pref),cur=A.length?(AP.length?AP:A).reduce((a,b)=>b.st>a.st?b:a):null;
+  if(cur)out.push({...cur,kind:'current'});
+  const P=R.filter(r=>(!cur||r.name!==cur.name)&&(!act(r)||(cur&&r.st&&cur.st&&r.st<cur.st))).map(r=>({...r,en:act(r)?(cur?cur.st:''):r.en}));
+  if(P.length)out.push({...P.reduce((a,b)=>(b.en||'')>(a.en||'')?b:a),kind:cur?'previous':'last'})});
+ return out}
+function leaderEv(nm,items,y,eqOK){const ev=[],ph=[],mo=new Date().toLocaleDateString('en-US',{month:'long',year:'numeric'});
+ const f=(r,ks)=>items.find(i=>i.role===r&&ks.includes(i.kind)),gc=r=>f(r,['current','year']),gp=r=>f(r,['previous','last']);
+ const S=gc('head of state'),G=gc('head of government'),ps=gp('head of state'),pg=gp('head of government');
+ const merge=!y&&S&&G&&S.name===G.name&&((!ps&&!pg)||(ps&&pg&&ps.name===pg.name));
+ const groups=merge?[['head of state and government',ps||pg,S]]:['head of state','head of government'].filter(r=>gc(r)||gp(r)).map(r=>[r,gp(r),gc(r)]);
+ const rng=i=>{const d=i.st?dfmt(i.st):null,e=i.en?dfmt(i.en):null;return `${d?` from ${d}`:''}${e?` until ${e}`:''}`};
+ groups.forEach(([role,p,c])=>{const eq=role==='head of state'&&eqOK?' (the president or equivalent top office)':'';
+  if(y){ev.push([cap(role),`${c.name} was the ${role}${eq} of ${nm} in ${y}${c.st||c.en?`, in office${rng(c)}`:''}.`]);if(c.img)ph.push([c.name,c.img]);return}
+  if(p){ev.push(['Previous '+role,c?`The previous ${role}${eq} of ${nm} was ${p.name}${p.st||p.en?`, who served${rng(p)}`:''}.`:`No current ${role} is recorded for ${nm}. The latest recorded was ${p.name}${p.st||p.en?`, who served${rng(p)}`:''}.`]);if(p.img)ph.push(['Previous: '+p.name,p.img])}
+  if(c){const d=c.st?dfmt(c.st):null;ev.push(['Current '+role,`The current ${role}${eq} of ${nm} is ${c.name}${d?`, in office since ${d}`:''}, as of ${mo}.`]);if(c.img)ph.push(['Current: '+c.name,c.img])}});
+ return {ev,ph}}
+function wpEvents(nm){return Promise.race([(async()=>{
+ const Y=new Date().getFullYear(),api='https://en.wikipedia.org/w/api.php?format=json&origin=*&';
+ const s=await fetch(api+'action=query&list=search&srlimit=5&srsearch='+encodeURIComponent(`intitle:"${Y} in" ${nm}`)).then(r=>r.json());
+ const key=nm.toLowerCase().split(/[\s,'-]+/).filter(w=>w.length>3&&w!=='the'),hit=((s.query||{}).search||[]).find(x=>x.title.startsWith(Y+' in ')&&key.some(w=>x.title.toLowerCase().includes(w)));
+ if(!hit)return null;
+ const p=await fetch(api+'action=query&prop=extracts&explaintext=1&exsectionformat=wiki&redirects=1&titles='+encodeURIComponent(hit.title)).then(r=>r.json());
+ const tx=(Object.values((p.query||{}).pages||{})[0]||{}).extract||'',m=/\n==\s*Events\s*==\n([\s\S]*?)(?=\n==[^=]|$)/.exec(tx);if(!m)return null;
+ const L=m[1].split('\n').map(x=>x.trim()).filter(x=>x.length>30&&/^(\d{1,2}\s+[A-Z][a-z]+|[A-Z][a-z]+\s+\d{1,2})\b/.test(x)).slice(-4).map(x=>{x=x.replace(/\s+[–—-]\s+/,': ');if(x.length>230){x=x.slice(0,230);x=x.slice(0,Math.max(x.lastIndexOf('. ')+1,x.lastIndexOf(' ')))}return /[.!?]$/.test(x)?x:x+'.'});
+ return L.length?{title:hit.title,lines:L}:null})(),tmo(null)]).catch(()=>null)}
+/* default mode, NOW stage: history first, then "today" and latest 2026 events, like a news channel */
+function nowFor(st){if(Q||YR||!st.n)return Promise.resolve();const id=st.countryId;return NP[id]||(NP[id]=(async()=>{try{
+ const cc=C.find(c=>c.id===id),iso=cc.c.toUpperCase(),nm=tc(cc.n),Yr=new Date().getFullYear(),ev=[],src=[];
+ const [lr,pm,gm,cp,w]=await Promise.all([leaderLoad(iso,0),wbLoad(WBK.pop),wbLoad(WBK.gdp),wdList(iso,'P36'),wpEvents(nm)]);
+ const parts=[];if(cp.length)parts.push(`The capital of ${nm} is ${cp.join(' and ')}.`);
+ if(pm[iso])parts.push(`Its population is about ${popf(pm[iso].v)} people, according to World Bank data for ${pm[iso].y}.`);
+ if(gm[iso])parts.push(`Its nominal GDP is about ${money(gm[iso].v)}, according to World Bank data for ${gm[iso].y}.`);
+ if(parts.length)ev.push([`Today in ${Yr}`,parts.join(' ')]);
+ const r=leaderEv(nm,lr||[],0,false);r.ev.forEach(e=>ev.push(e));
+ if(lr===null){delete NP[id];ev.push(['Leaders',`Current leader information for ${nm} could not be loaded right now.`])}else if(!r.ev.length)ev.push(['Leaders',`No current head of state or government record was found for ${nm}.`]);
+ if(w){ev.push([`Latest events in ${Yr}`,w.lines.join(' ')]);src.push(['Wikipedia: '+w.title,'https://en.wikipedia.org/wiki/'+encodeURIComponent(w.title.replace(/ /g,'_'))])}
+ else ev.push([`Latest events in ${Yr}`,`No ${Yr} event list was found for ${nm}.`]);
+ NR[id]={ev,photos:r.ph,src:[...src,['World Bank Open Data','https://data.worldbank.org/'],['Wikidata','https://www.wikidata.org/']]};
+}catch(e){}})())}
+function wdList(iso,prop){const k=iso+prop;return WL[k]||(WL[k]=Promise.race([(async()=>{const q=await countryQ(iso),s=(await claims(q,prop)).map(stm).filter(x=>x&&!x.en),lab=await labels(s.map(x=>x.id));return s.map(x=>lab[x.id]).filter(Boolean)})(),tmo(null)]).catch(()=>null).then(r=>{if(r===null){delete WL[k];return[]}return r}))}
+function factsFor(st){if(!(Q||YR)||!st.n)return Promise.resolve();const id=st.countryId;return FP[id]||(FP[id]=(async()=>{try{
+ const cc=C.find(c=>c.id===id),iso=cc.c.toUpperCase(),nm=tc(cc.n),ev=[],photos=[],y=YR||0,at=y?` in ${y}`:'',be=y?'had':'has',h=HISTORY[String(id)];
+ for(const t of TP()){
+  if(t==='leader'){
+   const want=[/president|king|queen|monarch|emperor|sultan|head of state/i.test(Q)&&'head of state',/prime minister|chancellor|head of government/i.test(Q)&&'head of government'].filter(Boolean);
+   const lrows=await leaderLoad(iso,y);if(lrows===null){delete FP[id];ev.push(['Leaders',`Leader information for ${nm} could not be loaded right now. Please check the internet connection.`]);continue}
+   let items=lrows;if(want.length===1)items=items.filter(x=>x.role===want[0]);
+   if(!items.length){ev.push(['Leaders',`No ${want.length===1?want[0]:'leader'} record was found for ${nm}${at}. This post may not exist there.`]);continue}
+   const r=leaderEv(nm,items,y,/president/i.test(Q));r.ev.forEach(e=>ev.push(e));r.ph.forEach(p=>photos.push(p));
+  }else if(t==='history'){
+   if(!h)ev.push(['History',`A detailed history entry for ${nm} is not available in this game yet.`]);
+   else{const e=y?h.events.filter(x=>(x[0]+' '+x[1]).includes(String(y))):h.events;if(e.length)e.forEach(x=>ev.push(x));else ev.push(['History',`This game has no history entry for ${nm} in ${y}.`])}
+  }else if(y&&['capital','currency','language','area'].includes(t)){ev.push([cap(NM[t]),`The ${NM[t]} of ${nm} is a current fact, so it is not shown for ${y}.`])
+  }else if(['capital','currency','language'].includes(t)){
+   const L=await wdList(iso,{capital:'P36',currency:'P38',language:'P37'}[t]);
+   ev.push([cap(t),L.length?(t==='language'?`The official ${L.length>1?'languages':'language'} of ${nm} ${L.length>1?'are':'is'} ${L.join(', ')}.`:`The ${t} of ${nm} ${t==='capital'&&L.length>1?'includes':'is'} ${L.join(t==='capital'?' and ':', ')}.`.replace(/\.\.$/,'.')):`The ${t} of ${nm} is not available right now.`])
+  }else{
+   const o=(await (y?wbYear(WBK[t],y):wbLoad(WBK[t])))[iso];
+   const D={gdp:['Economy',v=>`${nm} ${be} a nominal GDP, in current US dollars, of about ${money(v)}`],gdppc:['Income per person',v=>`The nominal GDP per person in ${nm} ${y?'was':'is'} about ${money(v)}`],pop:['Population',v=>`${nm} ${be} a population of about ${popf(v)} people`],area:['Land area',v=>`${nm} covers about ${popf(v)} square kilometres`]}[t];
+   ev.push([D[0],o?`${D[1](o.v)}, according to World Bank data for ${o.y}.`:`${D[0]} data for ${nm} is not available ${y?'for '+y:'right now'}.`])
+  }
+ }
+ const today=new Date().toLocaleDateString('en-US',{year:'numeric',month:'long',day:'numeric'});
+ FR[id]={facts:true,title:nm,subtitle:(Q?'Your question: '+Q:'')+(y?(Q?' | ':'')+'Year '+y:'')+' | data checked '+today,open:y?`${nm}, ${y}.`:nm+'.',events:ev,photos,sources:[...(h&&h.sources||[]),['World Bank Open Data','https://data.worldbank.org/'],['Wikidata','https://www.wikidata.org/']]};
+}catch(e){}})())}
+async function rankOut(out){const ind=WBK[topics(Q)[0]];if(!ind||!RANK.test(Q))return out;const m=await (YR?wbYear(ind,YR):wbLoad(ind)),G=new Map();out.forEach(s=>{if(!G.has(s.countryId))G.set(s.countryId,[]);G.get(s.countryId).push(s)});const val=id=>(m[C.find(x=>x.id===id).c.toUpperCase()]||{v:-1}).v;return [...G.keys()].sort((a,b)=>val(b)-val(a)).flatMap(id=>G.get(id))}
+/* ---------- STAGE ---------- */
+let running=false,pid=0,FN=0;
+async function runStage(st,my,flagData){
+ const matched=geoms.filter(g=>st.ids.includes(+g.id));
+ if(!matched.length){
+  $('fimg').src=flagData;$('fname').textContent=st.t;$('year').textContent=st.y;$('tn').textContent=st.n?(YR?'IN':'NOW'):'THEN';
+  $('flagTag').style.opacity=1;$('yr').style.opacity=1;$('ball').style.backgroundImage=`url("${flagData}")`;$('cname').textContent=st.t;$('ballBox').style.opacity=1;$('ballBox').classList.add('on');
+  currentStory=storyFor(st);renderHistory(currentStory);await speakStory(currentStory);if(my!==pid)return;
+  $('flagTag').style.opacity=0;$('yr').style.opacity=0;$('ballBox').classList.remove('on');$('ballBox').style.opacity=0;$('historyPanel').classList.remove('show');$('subtitles').classList.remove('show');return;
+ }
+ const geom=topojson.merge(topo,matched);
+ const b=path.bounds(geom),bw=b[1][0]-b[0][0],bh=b[1][1]-b[0][1],cx=(b[0][0]+b[1][0])/2,cy=(b[0][1]+b[1][1])/2;
+ const vw=Math.max(bw*1.9,bh*1.9*16/9,110);
+ const onScreenW=bw*W/vw,onScreenH=bh*W/vw,tiny=Math.max(onScreenW,onScreenH)<480;
+ const sh=d3.select('#shape');sh.selectAll('*').remove();const defs=d3.select('#map defs'),pid2='fp'+(++FN),rid='rv'+FN;
+ defs.append('pattern').attr('id',pid2).attr('patternUnits','userSpaceOnUse').attr('x',b[0][0]).attr('y',b[0][1]).attr('width',bw).attr('height',bh).append('image').attr('href',flagData).attr('width',bw).attr('height',bh).attr('preserveAspectRatio','none');
+ const rr=defs.append('clipPath').attr('id',rid).append('rect').attr('x',b[0][0]-5).attr('width',bw+10).attr('y',b[1][1]).attr('height',0);
+ const d=path(geom);sh.append('path').attr('d',d).attr('fill','url(#'+pid2+')').attr('clip-path','url(#'+rid+')');
+ const edge=sh.append('path').attr('d',d).attr('fill','none').attr('stroke','#0a1a1f').attr('stroke-width',.7).attr('vector-effect','non-scaling-stroke').attr('stroke-linejoin','round').attr('opacity',0);
+ ['flagTag','yr'].forEach(i=>$(i).style.opacity=0);$('ballBox').classList.remove('on');$('ballBox').style.opacity=0;
+ $('historyPanel').classList.remove('show');
+ if('speechSynthesis' in window)speechSynthesis.cancel();
+ const eyeCol=tiny?null:await irisColor(flagData);
+ const eyesG=tiny?null:makeEyes(sh,geom,bw,bh,!st.n,eyeCol);
+ const far=cam.w>W*.97;
+ if(!far){SFX.zoomOut();await camTo(...WORLD,1250)}if(my!==pid)return;
+ SFX.zoomIn();const zin=camTo(cx,cy,vw,2300);
+ // reveal runs in parallel with the last part of the zoom (no waiting)
+ let speakP=Promise.resolve();const reveal=(async()=>{await sleep(1250);if(my!==pid)return;
+  edge.attr('opacity',1);SFX.flagRise();$('rain').style.opacity=st.n?0:.5;$('rain').style.animationPlayState=st.n?'paused':'running';
+  $('fimg').src=flagData;$('fname').textContent=st.t;$('year').textContent=st.y;$('tn').textContent=st.n?(YR?'IN':'NOW'):'THEN';
+  const ball=$('ball');ball.style.backgroundImage=`url("${flagData}")`;ball.className=st.n?'':'angry';$('cname').textContent=st.t;
+ currentStory=storyFor(st);renderHistory(currentStory);
+  $('flagTag').style.opacity=1;$('yr').style.opacity=1;if(eyesG)eyesG.classed('on',true);speakP=speakStory(currentStory);
+  st.n?SFX.nowChime():SFX.thenHit();setTimeout(SFX.pop,150);setTimeout(SFX.ding,500);
+ 
+  await tween(900,p=>{const e=ease(p);rr.attr('y',b[1][1]-bh*e).attr('height',bh*e+2)})})();
+ await Promise.all([zin,reveal]);if(my!==pid)return;
+ await speakP;if(my!==pid)return;
+ await camTo(cx+bw*.025,cy-bh*.015,vw*.94,3000);
+ if(my!==pid)return;SFX.swish();
+ ['flagTag','yr'].forEach(i=>$(i).style.opacity=0);$('ballBox').classList.remove('on');$('ballBox').style.opacity=0;
+ $('historyPanel').classList.remove('show');
+ if('speechSynthesis' in window)speechSynthesis.cancel();$('subtitles').classList.remove('show');if(st.n){const dn=d3.select('#done');dn.selectAll('path[data-c="'+st.countryId+'"]').remove();dn.append('path').attr('data-c',st.countryId).attr('d',d).attr('fill','url(#'+pid2+')').attr('stroke','#0a1a1f').attr('stroke-width',.7).attr('vector-effect','non-scaling-stroke').attr('stroke-linejoin','round')}
+ sh.transition().duration(300).attr('opacity',0).on('end',()=>{sh.attr('opacity',1);if(!st.n)defs.select('#'+pid2).remove();defs.select('#'+rid).remove()});
+}
+async function main(){
+ const my=++pid;running=true;const pre=PRE||playlist();if(pre.ready)await pre.ready;else{if(Q||YR)pre.out=pre.out.filter(s=>s.n);if(Q)pre.out=await rankOut(pre.out)}let out=pre.out,n=pre.n;$('introN').textContent=n;
+ out.slice(0,3).forEach(s=>getFlag(s.fl));out.slice(0,4).forEach(s=>(Q||YR)?factsFor(s):nowFor(s));
+ await camTo(...WORLD,10);$('intro').style.opacity=1;await sleep(2800);$('intro').style.opacity=0;
+ while(running&&my===pid){d3.select('#done').selectAll('*').remove();d3.select('#map defs').selectAll('pattern').remove();
+  for(let i=0;i<out.length;i++){if(my!==pid)return;
+   const fd=await getFlag(out[i].fl);for(let k=1;k<=3;k++)if(out[i+k])getFlag(out[i+k].fl);
+   if(Q||YR){await Promise.race([factsFor(out[i]),sleep(8000)]);for(let k=1;k<=3;k++)if(out[i+k])factsFor(out[i+k])}else{await Promise.race([nowFor(out[i]),sleep(8000)]);for(let k=1;k<=3;k++)if(out[i+k])nowFor(out[i+k])}
+    await runStage(out[i],my,fd)}
+ }
+}
+/* ---------- HOME ---------- */
+let music=new Audio();music.loop=true;music.volume=.55;
+$('musicBtn').onclick=()=>$('musicFile').click();
+$('musicFile').onchange=e=>{const f=e.target.files[0];if(!f)return;music.src=URL.createObjectURL(f);$('mname').textContent='🎵 '+f.name};
+function goFS(){const el=document.documentElement;(el.requestFullscreen||el.webkitRequestFullscreen||(()=>0)).call(el);try{screen.orientation.lock('landscape').catch(()=>{})}catch(e){}}
+$('fsBtn').onclick=()=>{if(document.fullscreenElement)document.exitFullscreen();else goFS()};
+function refreshCount(){$('selInfo').textContent=SEL.length?`Using your ${SEL.length} chosen countries`:`Random ${Math.min(count,C.length)} countries each start`;document.querySelectorAll('.cn').forEach(b=>b.classList.toggle('on',!SEL.length&&+b.dataset.n===count))}
+[20,30,50,60,100,999].forEach(n=>{const b=document.createElement('button');b.className='cn';b.dataset.n=n;b.textContent=n===999?'ALL':n;b.onclick=()=>{count=n;SEL=[];saveSel(SEL);refreshCount()};$('cnBox').appendChild(b)});
+/* picker */
+let tmp=new Set();
+function drawPick(){const q=$('q').value.toLowerCase();$('grid').innerHTML='';C.filter(c=>c.n.toLowerCase().includes(q)).forEach(c=>{const b=document.createElement('button');b.className='chip'+(tmp.has(c.id)?' on':'');b.innerHTML=`<img src="https://flagcdn.com/w40/${c.c}.png" alt="">${c.n}`;b.onclick=()=>{tmp.has(c.id)?tmp.delete(c.id):tmp.add(c.id);drawPick()};$('grid').appendChild(b)});$('pc').textContent=tmp.size+' selected'}
+$('chooseBtn').onclick=()=>{tmp=new Set(SEL);$('picker').style.display='flex';drawPick()};
+$('q').oninput=drawPick;$('pAll').onclick=()=>{C.forEach(c=>tmp.add(c.id));drawPick()};
+$('pClear').onclick=()=>{tmp.clear();SEL=[];saveSel(SEL);drawPick();refreshCount()};
+$('pSave').onclick=()=>{SEL=[...tmp];saveSel(SEL);$('picker').style.display='none';refreshCount()};
+$('pBack').onclick=()=>$('picker').style.display='none';
+refreshCount();
+$('ask').value=Q;
+$('yearIn').value=YR||'';
+const askInfo=()=>{const v=$('ask').value.trim(),t=topics(v),y=+$('yearIn').value,ny=new Date().getFullYear();let m=v?(t.length?'Will show: '+t.map(x=>NM[x]).join(', '):'Question not understood - try GDP, population, president, prime minister, capital, area, currency, language or history'):'Optional: ask about GDP, population, president, capital, currency, language, history...';if(y)m+=(y>=1&&y<=ny?' | Year mode: '+y:' | Year must be between 1 and '+ny);$('askInfo').textContent=m};
+$('ask').oninput=$('yearIn').oninput=askInfo;askInfo();
+$('start').onclick=async()=>{
+ Q=$('ask').value.trim();const yv=$('yearIn').value.trim(),yn=Math.floor(+yv),ny=new Date().getFullYear();
+ if((Q&&!topics(Q).length)||(yv&&!(yn>=1&&yn<=ny))){askInfo();$('askInfo').textContent='Please fix: '+$('askInfo').textContent;return}
+ YR=yv?yn:0;try{localStorage.setItem('wt_q',Q);localStorage.setItem('wt_y',YR)}catch(e){}
+ PRE=playlist();if(Q||YR)PRE.out=PRE.out.filter(s=>s.n);PRE.ready=(async()=>{if(Q)PRE.out=await rankOut(PRE.out);PRE.out.slice(0,4).forEach(s=>(Q||YR)?factsFor(s):nowFor(s))})();
+ audioInit();if(AC.state==='suspended')AC.resume();goFS();
+ document.querySelectorAll('#home button').forEach(b=>b.disabled=true);
+ const cd=$('cd');cd.style.display='block';
+ for(let i=3;i>0;i--){cd.textContent='START IN '+i;await sleep(1000)}
+ cd.style.display='none';$('home').style.opacity=0;setTimeout(()=>$('home').style.display='none',650);
+ if(music.src)music.play().catch(()=>{});main();
+};
+document.addEventListener('visibilitychange',()=>{if(AC)document.hidden?AC.suspend():AC.resume()});
+for(let i=0;i<7;i++){const w=document.createElement('div');w.className='wave';w.style.cssText=`left:${(i*17)%80}%;top:${8+i*13}%;width:${30+i*4}%;height:5%;animation-delay:${-i*2}s`;$('sea').appendChild(w)}
+loadMap().catch(()=>{$('mname').textContent='Map failed to load — check internet'});
+/* ---------- keep the screen awake while the game is open ---------- */
+let wakeL=null;
+async function keepAwake(){try{if('wakeLock' in navigator&&document.visibilityState==='visible'&&!wakeL){wakeL=await navigator.wakeLock.request('screen');wakeL.addEventListener('release',()=>{wakeL=null})}}catch(e){wakeL=null}}
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')keepAwake()});
+['click','touchstart','pointerdown'].forEach(ev=>document.addEventListener(ev,keepAwake,{passive:true}));
+keepAwake();
+if('serviceWorker' in navigator&&location.protocol!=='file:')addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
+</script></body></html>
